@@ -33,7 +33,7 @@ You need Claude Code, Git, a GrayMoon workspace and GrayMoon MCP. CodeGraph is o
 
    ```sh
    claude plugin marketplace add "https://github.com/Jandini/GrayMoon.Engineering.git#COMMIT" --scope project
-   claude plugin install gm-engineer@gm-engineer-0-4-0 --scope project
+   claude plugin install gm-engineer@gm-engineer-0-5-0 --scope project
    ```
 
    This writes the pin to `.claude/settings.json` of the workspace. Use a tag or the full hash, not a branch, so that every Feature keeps the release it was approved with.
@@ -45,11 +45,11 @@ Then use `/gm-develop`, `/gm-fix`, `/gm-status` and the other entrypoints. `/gm-
 
 Not available yet: a procedure for a newer release, a move from the copied files to the plugin, and a package for Codex or for Cursor. `/gm-bootstrap` stops when it finds the copied files.
 
-Not tested yet in Claude Code: `/gm-bootstrap` from start to end, the read rule from the settings of a trusted folder, every workflow other than `/gm-status`, and version 0.4.0 as a whole. Version 0.3.4 is the one that was installed and used.
+Not tested yet in Claude Code: `/gm-bootstrap` from start to end, the read rule from the settings of a trusted folder, every workflow other than `/gm-status`, and version 0.5.0 as a whole. Version 0.3.4 is the one that was installed and used.
 
 ## Install in Grok Build
 
-A preview, made for testing. Grok Build installs the plugin `gm-engineer` for you, not for one workspace: one release for the whole machine. Version 0.4.0 is on the branch `engineering` and has no tag yet, so today you install it at a full commit hash. A tag can be used once the release is tagged.
+A preview, made for testing. Grok Build installs the plugin `gm-engineer` for you, not for one workspace: one release for the whole machine. Version 0.5.0 is on the branch `engineering` and has no tag yet, so today you install it at a full commit hash. A tag can be used once the release is tagged.
 
 What was checked, all in Grok Build 2.0.25 on Windows:
 
@@ -90,11 +90,11 @@ You need Grok Build, Git, a GrayMoon workspace and GrayMoon MCP in Grok Build. C
    grok inspect --json
    ```
 
-   The version is 0.4.0, and `grok inspect --json` should list 46 skills and 14 roles from the plugin `gm-engineer`. The Claude Code package has the same name, version and numbers, and no output of these commands is known that names the folder the package came from. So also start `grok` and run `/gm-engineer:gm-bootstrap`: the right package answers that bootstrap is not available in Grok Build in this version, and stops. When it starts to discover the workspace instead, it is the Claude Code package: stop it, approve nothing, remove the plugin and the marketplace as described below, and begin again with a later commit.
+   The version is 0.5.0, and `grok inspect --json` should list 46 skills and 14 roles from the plugin `gm-engineer`. The Claude Code package has the same name, version and numbers, and no output of these commands is known that names the folder the package came from. So also start `grok` and run `/gm-engineer:gm-bootstrap`: the right package answers that bootstrap is not available in Grok Build in this version, and stops. When it starts to discover the workspace instead, it is the Claude Code package: stop it, approve nothing, remove the plugin and the marketplace as described below, and begin again with a later commit.
 
 4. Prepare the workspace by hand, because bootstrap is not available. Create a GrayMoon Feature for the test and change `.engineering/profile.json` there by hand, or write it from [the template](plugins/grok/foundation/templates/profile.json) as [profile.md](plugins/grok/foundation/docs/profile.md) describes:
 
-   - `foundation.version` is `0.4.0`. With another version, or without a profile, every workflow stops at its first check. The same file is read by the Claude Code plugin, so an older release of it stops in this Feature.
+   - `foundation.version` is `0.5.0`. With another version, or without a profile, every workflow stops at its first check. The same file is read by the Claude Code plugin, so an older release of it stops in this Feature.
    - `providers` has `grok`.
    - `models.grok` has an entry for each of the 14 roles. A workflow stops at a role without one. The template has the whole block with every role on `inherit`, the model of your session: copy it from there into an existing profile. Another model is the name that the tool `Task` of Grok Build accepts, not the id that `grok models` prints.
    - A workflow stops at its start when `agentOverrides` names a role it starts, also for another client, or when `workflowExtensions` gives it a step with a specialist role. Grok Build has neither in this version.
@@ -121,7 +121,7 @@ The name `gm-engineer` stays under `[plugins] enabled` in `~/.grok/config.toml`.
 | Test engineer | Not enforced. It needs a shell, and its file tells it to edit no product file | Not enforced |
 | Lead, developer, documentation steward, integrator | They may write | Not enforced |
 
-A workflow reads the state of the repositories before and after each role of the first row, and stops when one has a new commit or more changed files. That check finds a change afterwards; it prevents nothing, and it does not see a push, a merge or a pull request. GrayMoon itself still needs a work authorization that a person approved for a commit or a push, and decides about each merge. That authorization is for the Feature and not for one role.
+A workflow reads the state of the repositories before and after each role of the first row, and stops when one has a new commit or more changed files. That check finds a change afterwards; it prevents nothing, and it does not see a push, a merge or a pull request. GrayMoon itself lets a client commit and push only as far as a person allowed it, and decides about each merge. That permission is for the client or the Feature and not for one role.
 
 Not available in Grok Build yet: `/gm-bootstrap`, a workspace's own specialists, role overrides and skills in the workflows, an order of model families, and a way to see which model a role ran on. The research specialist has no web search there, because its tools line gives it none.
 
@@ -187,8 +187,9 @@ Preserve what works. Produce evidence-backed, prioritized improvement
 proposals with benefits, effort, risk, dependencies and coverage gaps.
 
 Review existing Git, branching, worktree, commit, push, publishing, PR,
-integration and cleanup rules. Recommend GrayMoon work authorizations
-instead of repeated approvals where appropriate. Assess redundant Git/CI
+integration and cleanup rules. Recommend commits in Features by the client's
+own permission, and GrayMoon work authorizations for the push, instead of
+repeated approvals where appropriate. Assess redundant Git/CI
 activity and missing GrayMoon MCP capabilities. Preserve protections,
 configured authorship, independent histories, CI and separate destructive
 cleanup approval. Do not silently weaken existing rules. Default to
@@ -275,7 +276,7 @@ For established workspaces with years of duplicated agent files, client-specific
 
 ## Workspace assessment and controlled autonomy
 
-Bootstrap includes a ten-area [engineering assessment](docs/workspace-assessment.md), including [Git autonomy and delivery policy](docs/git-autonomy.md). Existing interactive Git restrictions are reviewed, not silently removed. Default is interactive. Where GrayMoon offers it, a person can approve a work authorization on its Agents page: commit and push in one Feature for a limited time. GrayMoon also decides whether a merge waits for the person there or runs under a standing approval the person switched on. Improvements are separately approved work items; no product changes during assessment. Run `/gm-assess` to reassess and `/gm-evaluate` to review effectiveness. Missing GrayMoon MCP operations block affected work rather than justify bypass.
+Bootstrap includes a ten-area [engineering assessment](docs/workspace-assessment.md), including [Git autonomy and delivery policy](docs/git-autonomy.md). Existing interactive Git restrictions are reviewed, not silently removed. Default is interactive. With the choice **Work in Features** in GrayMoon, Settings, AI agents, a client commits in Features without asking and asks once per Feature before it pushes: a person approves that work authorization on the Agents page, for a limited time. GrayMoon also decides whether a merge waits for the person there or runs under a standing approval the person switched on. Improvements are separately approved work items; no product changes during assessment. Run `/gm-assess` to reassess and `/gm-evaluate` to review effectiveness. Missing GrayMoon MCP operations block affected work rather than justify bypass.
 
 ## Models
 

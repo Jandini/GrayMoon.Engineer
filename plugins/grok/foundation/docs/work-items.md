@@ -68,13 +68,13 @@ Git keeps the earlier state of the record. No assumption may be open at integrat
 
 ## Handoff note
 
-`handoff.md` in the same folder says where the work stands: phase, next action, the revision of each repository, evidence and ids of GrayMoon operations. The work authorization has its own lines: `authorization <id> approved at <time>` and `re-request <id> sent for the expiry of <id>`. Rewrite it as a whole when a step ends and before a session ends, so that no line stays that is no longer true. For a workflow without a work item it is `.graymoon/<workflow id>/handoff.md` in the root of the Feature, never committed. Commit uncommitted work with permission, or describe it in the note; nothing else records it.
+`handoff.md` in the same folder says where the work stands: phase, next action, the revision of each repository, evidence and ids of GrayMoon operations. The work authorization has its own lines: `authorization <id> requested at <time>` with the last state you saw, `authorization <id> approved at <time>` and `re-request <id> sent for the expiry of <id>`. Rewrite it as a whole when a step ends and before a session ends, so that no line stays that is no longer true. From `gates-passed` on write it to `.graymoon/work-items/<slug>/handoff.md` instead, so that no tracked file changes before the merge; to resume, read both, the later one first. It names the workflow and the step. For a workflow without a work item it is `.graymoon/<workflow id>/handoff.md` in the root of the Feature, never committed. Commit each finished task at once where `access` allows it (git-autonomy.md), and describe unfinished work in the note; nothing else records it.
 
 To resume, compare the note with gm_workspace_status, hash the approved files again, read the lines about the authorization and its state before asking for one, and follow an uncertain operation with gm_operation. Never repeat an uncertain change.
 
 ## Several work items
 
-One Feature per work item, each with its own records and its own work authorization. A queue is a list in a document of the workspace repository: Feature, work item, dependencies. Its state is read from the work items.
+One Feature per work item, each with its own records and its own work authorization. A queue is a list in `.graymoon/batch/queue.md` of the main checkouts, which Git ignores: Feature, work item, dependencies. Its state is read from the work items.
 
 ## Evidence for the reviewers
 
@@ -163,6 +163,6 @@ The gate names and the ones that may be `not-applicable` (with a reason) are in 
 
 When every gate of the record has passed, the lead completes the entries and dispositions and sets `gates-passed`. That commit is the last one of the record and goes out with the push of the publish step. When the delivery reviewer then reports ready, the merge starts with gm_merge; GrayMoon decides whether it waits for a person (git-autonomy.md). A finding instead leads back to `implementing`, a new commit and the affected gates.
 
-After the merge nothing is written into a repository. The delivery reviewer reads the result with gm_operation and gm_workspace_status; the lead tells the person, updates the tracker where the profile asks for it, and releases the work authorization if it is still open. Partial integration is not delivered. A disposition that needs a repository change after delivery is its own work item. Destructive cleanup and tracker closure are separately authorized.
+After the merge nothing is written into a repository. The integrator hands over the final receipt of gm_operation, and the delivery reviewer compares it with gm_workspace_status and gm_ci; the lead tells the person, updates the tracker where the profile asks for it, and releases the work authorization if it is still open. Partial integration is not delivered. A disposition that needs a repository change after delivery is its own work item. Destructive cleanup and tracker closure are separately authorized.
 
 No deletion until retention and integration are verified. Preserve approved source copies when required, not just transient Git commits.

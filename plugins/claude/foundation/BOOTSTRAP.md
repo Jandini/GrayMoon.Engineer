@@ -22,7 +22,7 @@ Copy `<foundation>/templates/profile.json` and `<foundation>/templates/workspace
 
 - `extraKnownMarketplaces`: the marketplace of this release, with `ref` set to a tag or a full commit hash, not a branch;
 - `enabledPlugins`: the plugin of that marketplace, and of no other release;
-- `permissions.allow`: `Read(~/.claude/plugins/cache/gm-engineer-0-4-0/**)`. The roles read the documents of the plugin, and without the rule each read asks and an unattended run is refused. It allows reading this release only.
+- `permissions.allow`: `Read(~/.claude/plugins/cache/gm-engineer-0-5-0/**)`. The roles read the documents of the plugin, and without the rule each read asks and an unattended run is refused. It allows reading this release only.
 
 Show the person: the profile and the assessment with their `git hash-object` hashes, the change of `.claude/settings.json`, the specialist agents and agent overrides you intend to write, the proposed model of each agent with the reason where it is not the first choice, coverage gaps, the proposed disposition of documents and instruction files, open decisions, and the Git policy recommendation.
 

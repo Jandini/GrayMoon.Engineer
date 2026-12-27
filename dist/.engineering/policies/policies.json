@@ -6,13 +6,14 @@
     "highRisk": "park",
     "destructiveCleanup": "separate",
     "externalTrackerWrites": "explicit",
-    "workflowAuthorization": "a person's approval on the Agents page in GrayMoon, asked with gm_authorization; one Feature, commit and push only; after that one new request for each expiry of an authorization that had been approved; never a second request for the same expiry; a request that expires undecided is never repeated by the agent",
+    "workflowAuthorization": "for what the client's own access does not cover in a Feature, normally the push: a person's approval on the Agents page in GrayMoon, asked with gm_authorization; one Feature, commit and push only; after that one new request for each expiry of an authorization that had been approved; never a second request for the same expiry; a request that expires undecided is never repeated by the agent",
     "integration": "after the readiness gate passed for the current revisions, started with gm_merge; GrayMoon decides whether the run waits for a person or runs under a standing approval the person switched on there",
     "chatMessage": "approves a specification or a decision; never replaces an approval GrayMoon asks for"
   },
   "execution": {
     "sourceMutation": "assigned feature only",
     "gitMutation": "authorized GrayMoon MCP only",
+    "commit": "in a Feature without a request when the client's access holds commit_in_features or commit: by the lead, after each finished task whose tests pass, one call and one message for all repositories, never work of an agent that is still writing",
     "mcpUnavailable": "read-only or blocked",
     "parallelWriters": "disjoint paths or serialized",
     "maxAttempts": 3,
