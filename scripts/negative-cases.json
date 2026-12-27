@@ -1,0 +1,1283 @@
+[
+  {
+    "name": "registry lists a skill without a file",
+    "file": "base/skills/gm-debug/SKILL.md",
+    "change": "remove",
+    "expect": "base/skills and foundation.json list different skills"
+  },
+  {
+    "name": "ownership lists other skills than the registry",
+    "file": "base/skill-ownership.json",
+    "change": "replace",
+    "old": "\"gm-debug\": {",
+    "text": "\"gm-other\": {",
+    "expect": "skill-ownership.json and foundation.json list different skills"
+  },
+  {
+    "name": "registry lists a skill twice",
+    "file": "foundation.json",
+    "change": "replace",
+    "old": "\"gm-context\",",
+    "text": "\"gm-context\",\n    \"gm-context\",",
+    "expect": "a skill is listed twice"
+  },
+  {
+    "name": "registry has a provider that leads elsewhere",
+    "file": "foundation.json",
+    "change": "replace",
+    "old": "\"cursor\"\n",
+    "text": "\"cursor\",\n    \"/../../outside\"\n",
+    "expect": "providers must be exactly"
+  },
+  {
+    "name": "workflow lets an agent answer a human review",
+    "file": "base/workflows/decision-review.json",
+    "change": "replace",
+    "old": "\"requiresHuman\": true",
+    "text": "\"requiresHuman\": false",
+    "expect": "step human-review is decided by a person"
+  },
+  {
+    "name": "read-only agent gets a tool that writes",
+    "file": "base/agents/spec-reviewer.json",
+    "change": "replace",
+    "old": "mcp__graymoon__gm_ci",
+    "text": "mcp__graymoon__gm_merge",
+    "expect": "agent spec-reviewer: readOnlyMcpTools may name only known read-only tools"
+  },
+  {
+    "name": "a Git submodule is declared",
+    "file": ".gitmodules",
+    "change": "add",
+    "text": "[submodule]\n",
+    "expect": "submodules: .gitmodules"
+  },
+  {
+    "name": "the index has a gitlink",
+    "file": "(git index)",
+    "change": "add",
+    "text": "160000 0000000000000000000000000000000000000000 0\tvendor\n",
+    "expect": "a gitlink in the index"
+  },
+  {
+    "name": "an upstream skill is active",
+    "file": "catalogue/upstream/spec-kit/SKILL.md",
+    "change": "add",
+    "text": "x\n",
+    "expect": "an active SKILL.md"
+  },
+  {
+    "name": "a nested items schema has an unknown keyword",
+    "file": "schemas/work-item.schema.json",
+    "change": "replace",
+    "old": "\"delegatedAuthority\": {",
+    "text": "\"delegatedAuthority\": {\n              \"maxLength\": 5,",
+    "expect": "properties/assumptions/items/properties/delegatedAuthority: this script does not check the keyword maxLength"
+  },
+  {
+    "name": "a filled example breaks its schema",
+    "file": "scripts/examples/work-item.json",
+    "change": "replace",
+    "old": "\"implementedBy\": \"developer\",",
+    "text": "",
+    "expect": "scripts/examples/work-item.json.gates[0]: has no implementedBy"
+  },
+  {
+    "name": "a schema has no example",
+    "file": "schemas/extra.schema.json",
+    "change": "add",
+    "text": "{\"type\":\"object\"}\n",
+    "expect": "no filled example"
+  },
+  {
+    "name": "the procedures have different helpers",
+    "file": "REFRESH.md",
+    "change": "replace",
+    "old": "[ \"$n\" -eq 0 ]",
+    "text": "[ \"$n\" -eq 1 ]",
+    "expect": "the manifest helpers differ"
+  },
+  {
+    "name": "a delivered path has a space",
+    "file": "docs/bad name.md",
+    "change": "add",
+    "text": "x\n",
+    "expect": "not a safe path"
+  },
+  {
+    "name": "a delivered path has two dots",
+    "file": "docs/a..b.md",
+    "change": "add",
+    "text": "x\n",
+    "expect": "not a safe path"
+  },
+  {
+    "name": "two delivered paths differ in case",
+    "file": "docs/Profile.md",
+    "change": "add",
+    "text": "x\n",
+    "expect": "only in case"
+  },
+  {
+    "name": "a delivered file has a byte order mark",
+    "file": "docs/mark.md",
+    "change": "add",
+    "text": "﻿x\n",
+    "expect": "byte order mark"
+  },
+  {
+    "name": "a delivered file is not UTF-8",
+    "file": "docs/latin.md",
+    "change": "add",
+    "base64": "6Q==",
+    "expect": "is not valid UTF-8"
+  },
+  {
+    "name": "registry has two owners of one responsibility",
+    "file": "base/skill-ownership.json",
+    "change": "replace",
+    "old": "\"symbol-discovery\"",
+    "text": "\"workspace-inventory\"",
+    "expect": "same responsibility"
+  },
+  {
+    "name": "registry misses a skill folder",
+    "file": "base/skills/gm-extra/SKILL.md",
+    "change": "add",
+    "text": "---\nname: gm-extra\n---\n",
+    "expect": "base/skills and foundation.json"
+  },
+  {
+    "name": "skill has another name than its folder",
+    "file": "base/skills/gm-tdd/SKILL.md",
+    "change": "replace",
+    "old": "name: gm-tdd",
+    "text": "name: gm-other",
+    "expect": "gm-tdd: front matter"
+  },
+  {
+    "name": "agent has an unknown skill",
+    "file": "base/agents/planner.json",
+    "change": "replace",
+    "old": "\"gm-planning\"",
+    "text": "\"gm-nothing\"",
+    "expect": "agent planner: skills"
+  },
+  {
+    "name": "agent has an unknown permission intent",
+    "file": "base/agents/architect.json",
+    "change": "replace",
+    "old": "\"read-only\"",
+    "text": "\"anything\"",
+    "expect": "agent architect: unknown permissionIntent"
+  },
+  {
+    "name": "agent file is missing",
+    "file": "base/agents/lead.json",
+    "change": "remove",
+    "expect": "different agents"
+  },
+  {
+    "name": "workflow names a skill its role does not have",
+    "file": "base/workflows/develop.json",
+    "change": "replace",
+    "old": "\"skill\": \"gm-tdd\"",
+    "text": "\"skill\": \"gm-planning\"",
+    "expect": "workflow develop: step implement"
+  },
+  {
+    "name": "workflow misses a mandatory step",
+    "file": "base/workflows/fix.json",
+    "change": "replace",
+    "old": "\"id\": \"spec-review\"",
+    "text": "\"id\": \"look\"",
+    "expect": "workflow fix: a mandatory step"
+  },
+  {
+    "name": "workflow lets an agent decide the merge",
+    "file": "base/workflows/deliver.json",
+    "change": "replace",
+    "old": "\"authority\": \"graymoon\"",
+    "text": "\"authority\": \"agent\"",
+    "expect": "step integrate is decided in GrayMoon"
+  },
+  {
+    "name": "workflow says a merge needs no person",
+    "file": "base/workflows/deliver.json",
+    "change": "replace",
+    "old": "\"authority\": \"graymoon\"",
+    "text": "\"requiresHuman\": false",
+    "expect": "step integrate is decided in GrayMoon"
+  },
+  {
+    "name": "workflow takes the work authorization from the conversation",
+    "file": "base/workflows/fix.json",
+    "change": "replace",
+    "old": "\"authority\": \"graymoon\"",
+    "text": "\"requiresHuman\": true",
+    "expect": "step authorize-operations is decided in GrayMoon"
+  },
+  {
+    "name": "workflow gives another step the authority of the merge",
+    "file": "base/workflows/deliver.json",
+    "change": "replace",
+    "old": "\"requiresHuman\": false",
+    "text": "\"authority\": \"graymoon\"",
+    "expect": "must have requiresHuman, true or false, and no authority"
+  },
+  {
+    "name": "catalogue pins another file content",
+    "file": "catalogue/upstream/spec-kit/templates/commands/analyze.md",
+    "change": "replace",
+    "old": "a",
+    "text": "b",
+    "expect": "differs from the pinned blob"
+  },
+  {
+    "name": "catalogue names an unknown skill",
+    "file": "catalogue/catalogue.json",
+    "change": "replace",
+    "old": "\"gm-spec-review\"",
+    "text": "\"gm-nothing\"",
+    "expect": "known skill that uses it"
+  },
+  {
+    "name": "catalogue misses a licence",
+    "file": "catalogue/upstream/aaron/LICENSE",
+    "change": "remove",
+    "expect": "LICENSE or PROVENANCE.md is missing"
+  },
+  {
+    "name": "template has a field the record no longer has",
+    "file": "templates/work-item/work-item.json",
+    "change": "replace",
+    "old": "\"links\": []",
+    "text": "\"links\": [],\n  \"history\": []",
+    "expect": "unknown member history"
+  },
+  {
+    "name": "template has another record version",
+    "file": "templates/work-item/work-item.json",
+    "change": "replace",
+    "old": "\"recordVersion\": 2",
+    "text": "\"recordVersion\": 1",
+    "expect": "recordVersion: is not 2"
+  },
+  {
+    "name": "schema uses a keyword the script does not check",
+    "file": "schemas/work-item.schema.json",
+    "change": "replace",
+    "old": "\"title\": \"Work item record, version 2\"",
+    "text": "\"maxProperties\": 1",
+    "expect": "does not check the keyword"
+  },
+  {
+    "name": "lifecycle leads to an unknown state",
+    "file": "base/policies/policies.json",
+    "change": "replace",
+    "old": "\"abandoned\": []",
+    "text": "\"abandoned\": [\"gone\"]",
+    "expect": "a next state is not a state"
+  },
+  {
+    "name": "delivered text names a utility command",
+    "file": "docs/work-items.md",
+    "change": "replace",
+    "old": "## Start\n",
+    "text": "## Start\n\nRun ready-tasks.\n",
+    "expect": "names the retired utility: ready-tasks"
+  },
+  {
+    "name": "delivered text names a file that is not delivered",
+    "file": "base/constitution.md",
+    "change": "replace",
+    "old": "# Engineering constitution",
+    "text": "# Engineering constitution\n\nSee .engineering/docs/nowhere.md.",
+    "expect": "which is not delivered"
+  },
+  {
+    "name": "one byte of dist changed",
+    "file": "dist/.claude/skills/gm-tdd/SKILL.md",
+    "change": "replace",
+    "old": "a",
+    "text": "b",
+    "expect": "dist/.claude/skills/gm-tdd/SKILL.md differs"
+  },
+  {
+    "name": "a hash in the manifest changed",
+    "file": "dist/manifest.json",
+    "change": "replace",
+    "old": ".md\": \"",
+    "text": ".md\": \"0",
+    "expect": "dist/manifest.json differs"
+  },
+  {
+    "name": "the count in the manifest changed",
+    "file": "dist/manifest.json",
+    "change": "replace",
+    "old": "\"count\": ",
+    "text": "\"count\": 1",
+    "expect": "dist/manifest.json differs"
+  },
+  {
+    "name": "the manifest has a stale entry",
+    "file": "dist/manifest.json",
+    "change": "replace",
+    "old": "\"files\": {\n",
+    "text": "\"files\": {\n    \".claude/old.md\": \"0000000000000000000000000000000000000000\",\n",
+    "expect": "dist/manifest.json differs"
+  },
+  {
+    "name": "a file of dist is missing",
+    "file": "dist/.cursor/rules/gm-engineering.mdc",
+    "change": "remove",
+    "expect": "is missing; run with --write"
+  },
+  {
+    "name": "dist has a file nothing renders",
+    "file": "dist/.engineering/skills/gm-tdd/SKILL.md",
+    "change": "add",
+    "text": "x",
+    "expect": "is not rendered"
+  },
+  {
+    "name": "line-ending rule misses a managed file",
+    "file": ".claude/.gitattributes",
+    "change": "replace-rendered",
+    "old": "/agents/gm-lead.md -text\n",
+    "text": "",
+    "expect": "does not cover a managed file, expected /agents/gm-lead.md"
+  },
+  {
+    "name": "line-ending rule covers the workspace's own files",
+    "file": ".cursor/.gitattributes",
+    "change": "replace-rendered",
+    "old": "/rules/gm-engineering.mdc -text\n",
+    "text": "/rules/gm-engineering.mdc -text\n* -text\n",
+    "expect": "covers more than managed files: * -text"
+  },
+  {
+    "name": "registry names a folder that is no client",
+    "file": "foundation.json",
+    "change": "replace",
+    "old": "\"cursor\"\n",
+    "text": "\"cursor\",\n    \"engineering\"\n",
+    "expect": "providers must be exactly"
+  },
+  {
+    "name": "registry misses a client",
+    "file": "foundation.json",
+    "change": "replace",
+    "old": "\"claude\",\n",
+    "text": "",
+    "expect": "providers must be exactly"
+  },
+  {
+    "name": "requiresHuman is a word",
+    "file": "base/workflows/deliver.json",
+    "change": "replace",
+    "old": "\"requiresHuman\": false",
+    "text": "\"requiresHuman\": \"false\"",
+    "expect": "must have requiresHuman, true or false"
+  },
+  {
+    "name": "workflow approves without a person",
+    "file": "base/workflows/specify.json",
+    "change": "replace",
+    "old": "\"requiresHuman\": true",
+    "text": "\"requiresHuman\": false",
+    "expect": "step approve is decided by a person"
+  },
+  {
+    "name": "workflow has no commit before the gates",
+    "file": "base/workflows/develop.json",
+    "change": "replace",
+    "old": "\"id\": \"commit\"",
+    "text": "\"id\": \"commit-later\"",
+    "expect": "workflow develop: a mandatory step is missing or out of order"
+  },
+  {
+    "name": "refresh merges without the readiness check",
+    "file": "base/workflows/refresh.json",
+    "change": "replace",
+    "old": "\"id\": \"ready-for-integration\"",
+    "text": "\"id\": \"readiness\"",
+    "expect": "workflow refresh: a mandatory step is missing or out of order"
+  },
+  {
+    "name": "review runs without scope-hashes",
+    "file": "base/workflows/review.json",
+    "change": "replace",
+    "old": "\"id\": \"scope-hashes\"",
+    "text": "\"id\": \"hashes\"",
+    "expect": "workflow review: a review without scope-hashes before it"
+  },
+  {
+    "name": "delivery runs without scope-hashes",
+    "file": "base/workflows/deliver.json",
+    "change": "replace",
+    "old": "\"id\": \"scope-hashes\"",
+    "text": "\"id\": \"hashes\"",
+    "expect": "workflow deliver: a review without scope-hashes before it"
+  },
+  {
+    "name": "scope-hashes is not mandatory",
+    "file": "base/policies/policies.json",
+    "change": "replace",
+    "old": "\"mandatory\": [\n      \"scope-hashes\",",
+    "text": "\"mandatory\": [",
+    "expect": "mandatory must have scope-hashes"
+  },
+  {
+    "name": "the rule for asking again differs",
+    "file": "base/workflows/resume.json",
+    "change": "replace",
+    "old": "never a second request for the same expiry",
+    "text": "never a third request for the same expiry",
+    "expect": "does not have the exact rule"
+  },
+  {
+    "name": "a role that writes gets a read-only tool",
+    "file": "base/agents/developer.json",
+    "change": "replace",
+    "old": "\"permissionIntent\": \"scoped\",",
+    "text": "\"permissionIntent\": \"scoped\",\n  \"readOnlyMcpTools\": [\"mcp__graymoon__gm_ci\"],",
+    "expect": "agent developer: this role may not have"
+  },
+  {
+    "name": "test engineer gets the code graph",
+    "file": "base/agents/test-engineer.json",
+    "change": "replace",
+    "old": "mcp__graymoon__gm_ci",
+    "text": "mcp__codegraph__codegraph_explore",
+    "expect": "agent test-engineer: this role may not have"
+  },
+  {
+    "name": "the profile template has another version",
+    "file": "templates/profile.json",
+    "change": "replace",
+    "old": "\"version\": \"",
+    "text": "\"version\": \"9",
+    "expect": "foundation.version differs"
+  },
+  {
+    "name": "the record schema misses a state",
+    "file": "schemas/work-item.schema.json",
+    "change": "replace",
+    "old": "\"reconciling\",",
+    "text": "",
+    "expect": "list different states"
+  },
+  {
+    "name": "the record schema has a state after the merge",
+    "file": "schemas/work-item.schema.json",
+    "change": "replace",
+    "old": "\"blocked\",\n        \"abandoned\"",
+    "text": "\"blocked\",\n        \"delivered\",\n        \"abandoned\"",
+    "expect": "list different states"
+  },
+  {
+    "name": "a catalogue file nobody listed",
+    "file": "catalogue/upstream/stray.md",
+    "change": "add",
+    "text": "x\n",
+    "expect": "not in the catalogue"
+  },
+  {
+    "name": "a delivered path has an empty segment",
+    "file": "templates//x.md",
+    "change": "add",
+    "text": "x\n",
+    "expect": "not a safe path"
+  },
+  {
+    "name": "a delivered path has a dot segment",
+    "file": "templates/./x.md",
+    "change": "add",
+    "text": "x\n",
+    "expect": "not a safe path"
+  },
+  {
+    "name": "a delivered path ends with a line break",
+    "file": "templates/x\n",
+    "change": "add",
+    "text": "x\n",
+    "expect": "not a safe path"
+  },
+  {
+    "name": "a skill is not UTF-8",
+    "file": "base/skills/gm-tdd/SKILL.md",
+    "change": "add",
+    "base64": "6Q==",
+    "expect": "base/skills/gm-tdd/SKILL.md is not valid UTF-8"
+  },
+  {
+    "name": "the README installs from the former address",
+    "file": "README.md",
+    "change": "replace",
+    "old": "claude plugin marketplace add Jandini/GrayMoon.Engineer@0.5.0",
+    "text": "claude plugin marketplace add Jandini/GrayMoon.Engineering@0.5.0",
+    "expect": "README.md: names the repository GrayMoon.Engineering, but foundation.json has GrayMoon.Engineer"
+  },
+  {
+    "name": "a prompt names the former checkout",
+    "file": "docs/install/copied-files.md",
+    "change": "replace",
+    "old": "Execute GrayMoon.Engineer/UPDATE.md",
+    "text": "Execute GrayMoon.Engineering/UPDATE.md",
+    "expect": "docs/install/copied-files.md: names the repository GrayMoon.Engineering, but foundation.json has GrayMoon.Engineer"
+  },
+  {
+    "name": "a procedure names the former checkout",
+    "file": "BOOTSTRAP.md",
+    "change": "replace",
+    "old": "F=GrayMoon.Engineer\n",
+    "text": "F=GrayMoon.Engineering\n",
+    "expect": "BOOTSTRAP.md: names the repository GrayMoon.Engineering, but foundation.json has GrayMoon.Engineer"
+  },
+  {
+    "name": "the README installs from a marketplace with another name",
+    "file": "README.md",
+    "change": "replace",
+    "old": "plugin install gm-engineer@graymoon-engineer --scope project\n```\n\nThis installs",
+    "text": "plugin install gm-engineer@gm-engineer-0-5-0 --scope project\n```\n\nThis installs",
+    "expect": "README.md: installs from the marketplace gm-engineer-0-5-0, but its name is graymoon-engineer"
+  },
+  {
+    "name": "the README installs another version",
+    "file": "README.md",
+    "change": "replace",
+    "old": "marketplace add Jandini/GrayMoon.Engineer@0.5.0",
+    "text": "marketplace add Jandini/GrayMoon.Engineer@0.4.0",
+    "expect": "README.md: installs version 0.4.0, but foundation.json has 0.5.0"
+  },
+  {
+    "name": "the Grok Build guide installs another version",
+    "file": "docs/install/grok-build.md",
+    "change": "replace",
+    "old": "--git-ref 0.5.0",
+    "text": "--git-ref 0.4.0",
+    "expect": "docs/install/grok-build.md: installs version 0.4.0, but foundation.json has 0.5.0"
+  },
+  {
+    "name": "the README does not list the release",
+    "file": "README.md",
+    "change": "replace",
+    "old": "| 0.5.0 | First",
+    "text": "| 0.4.0 | First",
+    "expect": "README.md: the releases start with 0.4.0, but foundation.json has 0.5.0"
+  },
+  {
+    "name": "the README has no releases",
+    "file": "README.md",
+    "change": "replace",
+    "old": "## Releases\n",
+    "text": "## History\n",
+    "expect": "README.md: the releases start with no version, but foundation.json has 0.5.0"
+  },
+  {
+    "name": "the write helpers differ",
+    "file": "UPDATE.md",
+    "change": "replace",
+    "old": "set -C;",
+    "text": "set +C;",
+    "expect": "the write helpers differ"
+  },
+  {
+    "name": "an agent names a model",
+    "file": "base/agents/planner.json",
+    "change": "replace",
+    "old": "\"tier\": \"routine\",",
+    "text": "\"tier\": \"routine\",\n  \"model\": \"opus\",",
+    "expect": "agent planner: names a model"
+  },
+  {
+    "name": "an agent has an unknown tier",
+    "file": "base/agents/planner.json",
+    "change": "replace",
+    "old": "\"tier\": \"routine\"",
+    "text": "\"tier\": \"best\"",
+    "expect": "agent planner: must be in the tier routine"
+  },
+  {
+    "name": "the architect is not in the highest tier",
+    "file": "base/agents/architect.json",
+    "change": "replace",
+    "old": "\"tier\": \"judgement\"",
+    "text": "\"tier\": \"routine\"",
+    "expect": "agent architect: must be in the tier judgement"
+  },
+  {
+    "name": "another role is in the highest tier",
+    "file": "base/agents/planner.json",
+    "change": "replace",
+    "old": "\"tier\": \"routine\"",
+    "text": "\"tier\": \"judgement\"",
+    "expect": "agent planner: must be in the tier routine"
+  },
+  {
+    "name": "the developer is not in the tier build",
+    "file": "base/agents/developer.json",
+    "change": "replace",
+    "old": "\"tier\": \"build\"",
+    "text": "\"tier\": \"routine\"",
+    "expect": "agent developer: must be in the tier build"
+  },
+  {
+    "name": "the highest tier does not start with fable",
+    "file": "base/models.json",
+    "change": "replace",
+    "old": "\"judgement\": [\"fable\", \"opus\",",
+    "text": "\"judgement\": [\"opus\", \"fable\",",
+    "expect": "tier judgement must be exactly"
+  },
+  {
+    "name": "the tier build starts lower",
+    "file": "base/models.json",
+    "change": "replace",
+    "old": "\"build\": [\"opus\", \"sonnet\",",
+    "text": "\"build\": [\"sonnet\", \"opus\",",
+    "expect": "tier build must be exactly"
+  },
+  {
+    "name": "a tier names an unknown family",
+    "file": "base/models.json",
+    "change": "replace",
+    "old": "\"routine\": [\"sonnet\",",
+    "text": "\"routine\": [\"other\",",
+    "expect": "tier routine must be exactly"
+  },
+  {
+    "name": "a tier names a family twice",
+    "file": "base/models.json",
+    "change": "replace",
+    "old": "\"routine\": [\"sonnet\",",
+    "text": "\"routine\": [\"haiku\",",
+    "expect": "tier routine must be exactly"
+  },
+  {
+    "name": "a tier has nothing for a client",
+    "file": "base/models.json",
+    "change": "replace",
+    "old": "\"routine\": [\"sonnet\", \"haiku\", \"grok\"]",
+    "text": "\"routine\": [\"grok\"]",
+    "expect": "tier routine must be exactly"
+  },
+  {
+    "name": "the model table has a concrete id",
+    "file": "base/models.json",
+    "change": "replace",
+    "old": "\"families\": {",
+    "text": "\"families\": {\n    \"claude-opus-5-6\": [\"cursor\"],",
+    "expect": "families must be exactly"
+  },
+  {
+    "name": "a family has an unknown client",
+    "file": "base/models.json",
+    "change": "replace",
+    "old": "\"grok\": [\"cursor\"]",
+    "text": "\"grok\": [\"other\"]",
+    "expect": "family grok must be for exactly"
+  },
+  {
+    "name": "a family is no model of Claude Code",
+    "file": "base/models.json",
+    "change": "replace",
+    "old": "\"grok\": [\"cursor\"]",
+    "text": "\"grok\": [\"claude\", \"cursor\"]",
+    "expect": "family grok must be for exactly"
+  },
+  {
+    "name": "the model table has another member",
+    "file": "base/models.json",
+    "change": "replace",
+    "old": "\"tiers\": {",
+    "text": "\"cursor\": {},\n  \"tiers\": {",
+    "expect": "must have exactly the members tiers and families"
+  },
+  {
+    "name": "models are written before the approval",
+    "file": "base/workflows/models.json",
+    "change": "replace",
+    "old": "\"id\": \"apply\"",
+    "text": "\"id\": \"write\"",
+    "expect": "workflow models: a mandatory step is missing or out of order"
+  },
+  {
+    "name": "a Claude agent is delivered with a model",
+    "file": ".claude/agents/gm-lead.md",
+    "change": "replace-rendered",
+    "old": "model: inherit\n",
+    "text": "model: opus\n",
+    "expect": "dist/.claude/agents/gm-lead.md: must be delivered without a model"
+  },
+  {
+    "name": "a Cursor agent is delivered with a model",
+    "file": ".cursor/agents/gm-lead.md",
+    "change": "replace-rendered",
+    "old": "\n---\n\n",
+    "text": "\nmodel: some-id\n---\n\n",
+    "expect": "dist/.cursor/agents/gm-lead.md: must be delivered without a model"
+  },
+  {
+    "name": "an agent has a second model line",
+    "file": ".claude/agents/gm-lead.md",
+    "change": "replace-rendered",
+    "old": "\nAssigned skills:",
+    "text": "\nmodel: opus\nAssigned skills:",
+    "expect": "dist/.claude/agents/gm-lead.md: must be delivered without a model"
+  },
+  {
+    "name": "the model line is not line 4",
+    "file": ".claude/agents/gm-lead.md",
+    "change": "replace-rendered",
+    "old": "model: inherit\nskills:",
+    "text": "skills:\nmodel: inherit",
+    "expect": "does not compare equal after a workspace set its model"
+  },
+  {
+    "name": "a chosen model has options",
+    "file": "scripts/examples/profile.json",
+    "change": "replace",
+    "old": "\"model\": \"example-opus-high\"",
+    "text": "\"model\": \"example-opus[effort=high]\"",
+    "expect": "does not match"
+  },
+  {
+    "name": "a chosen model is the keyword auto",
+    "file": "scripts/examples/profile.json",
+    "change": "replace",
+    "old": "\"model\": \"example-opus-high\"",
+    "text": "\"model\": \"auto\"",
+    "expect": "does not match"
+  },
+  {
+    "name": "the profile has no models",
+    "file": "scripts/examples/profile.json",
+    "change": "replace",
+    "old": "\"models\": {",
+    "text": "\"model\": {",
+    "expect": "has no models"
+  },
+  {
+    "name": "a model check has an unknown outcome",
+    "file": "scripts/examples/profile.json",
+    "change": "replace",
+    "old": "\"outcome\": \"expected-ran\"",
+    "text": "\"outcome\": \"passed\"",
+    "expect": "is not one of the allowed values"
+  },
+  {
+    "name": "the replacement has other helpers",
+    "file": "REPLACE.md",
+    "change": "replace",
+    "old": "[ \"$n\" -eq 0 ]",
+    "text": "[ \"$n\" -eq 1 ]",
+    "expect": "the manifest helpers differ"
+  },
+  {
+    "name": "the lead is in the lowest tier",
+    "file": "base/agents/lead.json",
+    "change": "replace",
+    "old": "\"tier\": \"build\"",
+    "text": "\"tier\": \"routine\"",
+    "expect": "agent lead: must be in the tier build"
+  },
+  {
+    "name": "the end of an order changed",
+    "file": "base/models.json",
+    "change": "replace",
+    "old": "\"build\": [\"opus\", \"sonnet\", \"haiku\", \"grok\"]",
+    "text": "\"build\": [\"opus\", \"sonnet\", \"grok\", \"haiku\"]",
+    "expect": "tier build must be exactly"
+  },
+  {
+    "name": "a family nobody approved",
+    "file": "base/models.json",
+    "change": "replace",
+    "old": "\"grok\": [\"cursor\"]",
+    "text": "\"grok\": [\"cursor\"],\n    \"gpt\": [\"cursor\"]",
+    "expect": "families must be exactly"
+  },
+  {
+    "name": "the section about workflows without a work item is gone",
+    "file": "docs/work-items.md",
+    "change": "replace",
+    "old": "\n## Without a work item\n",
+    "text": "\n## Other workflows\n",
+    "expect": "docs/work-items.md: has no section Without a work item"
+  },
+  {
+    "name": "the refresh does not say where the proposal is defined",
+    "file": "base/workflows/refresh.json",
+    "change": "replace",
+    "old": "docs/work-items.md, Without a work item, says",
+    "text": "The lead says",
+    "expect": "base/workflows/refresh.json: does not point to docs/work-items.md"
+  },
+  {
+    "name": "the evidence script ends with another line than the text says",
+    "file": "docs/work-items.md",
+    "change": "replace",
+    "old": "echo \"written $c repositories\"",
+    "text": "echo written",
+    "expect": "have different last lines"
+  },
+  {
+    "name": "an open finding depends on a done one",
+    "file": "scripts/examples/assessment.json",
+    "change": "replace",
+    "old": "\"dependsOn\": [],\n      \"approach\": \"One trigger\"",
+    "text": "\"dependsOn\": [\"copied-instructions\"],\n      \"approach\": \"One trigger\"",
+    "expect": "duplicate-ci depends on copied-instructions, and only one of them is done"
+  },
+  {
+    "name": "a done finding depends on an open one",
+    "file": "scripts/examples/assessment.json",
+    "change": "replace",
+    "old": "\"dependsOn\": [],\n      \"approach\": \"Done",
+    "text": "\"dependsOn\": [\"duplicate-ci\"],\n      \"approach\": \"Done",
+    "expect": "copied-instructions depends on duplicate-ci, and only one of them is done"
+  },
+  {
+    "name": "a text the plugin has to change was reworded",
+    "file": "docs/profile.md",
+    "change": "replace",
+    "old": "Both provider trees are always installed",
+    "text": "Both trees are always there",
+    "expect": "changes.json: docs/profile.md has this text 0 times, not once"
+  },
+  {
+    "name": "the plugin speaks of copied files",
+    "file": "providers/plugin/REFRESH.md",
+    "change": "replace",
+    "old": "6. Check the pin:",
+    "text": "6. Check the managed files and the pin:",
+    "expect": "plugins/claude/foundation/REFRESH.md: speaks of copied files"
+  },
+  {
+    "name": "the plugin names a document it does not have",
+    "file": "providers/plugin/BOOTSTRAP.md",
+    "change": "replace",
+    "old": "<foundation>/constitution.md",
+    "text": "<foundation>/constitutions.md",
+    "expect": "names constitutions.md, which is not in the plugin"
+  },
+  {
+    "name": "the plugin variable is in a document Claude Code does not change",
+    "file": "providers/plugin/REFRESH.md",
+    "change": "replace",
+    "old": "Use gm-knowledge-refresh",
+    "text": "Use ${CLAUDE_PLUGIN_ROOT} and gm-knowledge-refresh",
+    "expect": "has the plugin variable"
+  },
+  {
+    "name": "a file of the plugin was edited by hand",
+    "file": "plugins/claude/agents/gm-lead.md",
+    "change": "replace",
+    "old": "model: inherit",
+    "text": "model: opus",
+    "expect": "plugins/claude/agents/gm-lead.md is missing or differs"
+  },
+  {
+    "name": "a file in the plugin that no source renders",
+    "file": "plugins/claude/skills/gm-extra/SKILL.md",
+    "change": "add",
+    "text": "x\n",
+    "expect": "plugins/claude/skills/gm-extra/SKILL.md is not rendered"
+  },
+  {
+    "name": "the marketplace is gone",
+    "file": ".claude-plugin/marketplace.json",
+    "change": "remove",
+    "expect": ".claude-plugin/marketplace.json is missing or differs"
+  },
+  {
+    "name": "a client has no plugin renderer",
+    "file": "foundation.json",
+    "change": "replace",
+    "old": "\"clients\": [\n",
+    "text": "\"clients\": [\n    \"cursor\",\n",
+    "expect": "foundation.json: client cursor has no plugin renderer"
+  },
+  {
+    "name": "a client is listed twice",
+    "file": "foundation.json",
+    "change": "replace",
+    "old": "\"clients\": [\n",
+    "text": "\"clients\": [\n    \"claude\",\n",
+    "expect": "foundation.json: a client is listed twice"
+  },
+  {
+    "name": "no client is listed",
+    "file": "foundation.json",
+    "change": "replace",
+    "old": "\"clients\": [\n    \"claude\",\n    \"grok\"\n  ]",
+    "text": "\"clients\": []",
+    "expect": "foundation.json: clients must contain claude"
+  },
+  {
+    "name": "a file in plugins that belongs to no client",
+    "file": "plugins/other/x.md",
+    "change": "add",
+    "text": "x\n",
+    "expect": "plugins/other/x.md is not rendered"
+  },
+  {
+    "name": "a capability skill names the folder of the plugin",
+    "file": "base/skills/gm-tdd/SKILL.md",
+    "change": "replace",
+    "old": "Read the approved constitution",
+    "text": "Read ${CLAUDE_PLUGIN_ROOT}/foundation/constitution.md",
+    "expect": "plugins/claude/skills/gm-tdd/SKILL.md: a capability skill must not name the folder of the plugin"
+  },
+  {
+    "name": "a workflow does not say where the foundation is",
+    "file": "providers/plugin/changes.json",
+    "change": "replace",
+    "old": "is {{foundation}}. A path",
+    "text": "is in the plugin. A path",
+    "expect": "plugins/claude/skills/gm-develop/SKILL.md: does not say where <foundation> is"
+  },
+  {
+    "name": "the bootstrap does not say where the foundation is",
+    "file": "providers/plugin/gm-bootstrap.md",
+    "change": "replace",
+    "old": "is ${CLAUDE_PLUGIN_ROOT}/foundation.",
+    "text": "is in the plugin.",
+    "expect": "plugins/claude/skills/gm-bootstrap/SKILL.md: does not say where <foundation> is"
+  },
+  {
+    "name": "a workflow reads the version from the manifest of the plugin",
+    "file": "providers/plugin/changes.json",
+    "change": "replace",
+    "old": "{{foundation}}/foundation.json",
+    "text": "${CLAUDE_PLUGIN_ROOT}/.claude-plugin/plugin.json",
+    "expect": "plugins/claude/skills/gm-develop/SKILL.md: names the manifest of the plugin"
+  },
+  {
+    "name": "a workflow does not say to read the state before and after a role that must change nothing",
+    "file": "providers/plugin/changes.json",
+    "change": "replace",
+    "old": "`refresh: true`, `select: all`",
+    "text": "`select: all`",
+    "expect": "plugins/claude/skills/gm-develop/SKILL.md: does not have the exact text about the roles that must change nothing"
+  },
+  {
+    "name": "a read-only role does not say that it changes nothing",
+    "file": "plugins/claude/agents/gm-explorer.md",
+    "change": "replace-rendered",
+    "old": "\nThis role changes nothing.",
+    "text": "\nThis role edits no file.",
+    "expect": "plugins/claude/agents/gm-explorer.md: a role that must change nothing needs one line that starts with"
+  },
+  {
+    "name": "a role that may change something says that it changes nothing",
+    "file": "plugins/claude/agents/gm-developer.md",
+    "change": "replace-rendered",
+    "old": "\nAssigned skills:",
+    "text": "\nThis role changes nothing.\nAssigned skills:",
+    "expect": "plugins/claude/agents/gm-developer.md: says that the role changes nothing"
+  },
+  {
+    "name": "a workflow looks for a line that no role file has",
+    "file": "providers/plugin/changes.json",
+    "change": "replace",
+    "old": "has a line that starts with `{{changes-nothing}}`",
+    "text": "has a line that starts with `This role edits nothing.`",
+    "expect": "plugins/claude/skills/gm-develop/SKILL.md: finds the roles that must change nothing by a line that no role file has: This role edits nothing."
+  },
+  {
+    "name": "a workflow does not compare the version of the plugin with the profile",
+    "file": "providers/plugin/changes.json",
+    "change": "replace",
+    "old": "First compare foundation.version in .engineering/profile.json with version in {{foundation}}/foundation.json. When they differ, or the profile is missing, stop and report it: this workspace was not approved for these instructions.\\n\\n",
+    "text": "",
+    "expect": "plugins/claude/skills/gm-develop/SKILL.md: does not have the exact text about the version check"
+  },
+  {
+    "name": "an index is rendered with another text",
+    "file": ".claude-plugin/marketplace.json",
+    "change": "replace-rendered",
+    "old": "\"source\": \"./plugins/claude\"",
+    "text": "\"source\": \"./plugins/other\"",
+    "expect": ".claude-plugin/marketplace.json is missing or differs"
+  },
+  {
+    "name": "an index that nothing renders any more",
+    "file": "foundation.json",
+    "change": "replace",
+    "old": ",\n    \"grok\"\n  ]",
+    "text": "\n  ]",
+    "expect": ".grok-plugin/marketplace.json is not rendered by the sources"
+  },
+  {
+    "name": "a file beside the Grok index that nothing renders",
+    "file": ".grok-plugin/plugin-index.json",
+    "change": "add",
+    "text": "{}\n",
+    "expect": ".grok-plugin/plugin-index.json is not rendered by the sources"
+  },
+  {
+    "name": "the Grok index was edited by hand",
+    "file": ".grok-plugin/marketplace.json",
+    "change": "replace",
+    "old": "./plugins/grok",
+    "text": "./plugins/claude",
+    "expect": ".grok-plugin/marketplace.json is missing or differs"
+  },
+  {
+    "name": "a Grok role that must change nothing has no tools line",
+    "file": "plugins/grok/agents/gm-explorer.md",
+    "change": "replace-rendered",
+    "old": "tools: Read, Grep, Glob\n",
+    "text": "",
+    "expect": "plugins/grok/agents/gm-explorer.md: a role that must change nothing needs the line tools: Read, Grep, Glob"
+  },
+  {
+    "name": "a Grok role that must change nothing has a tool that writes",
+    "file": "plugins/grok/agents/gm-explorer.md",
+    "change": "replace-rendered",
+    "old": "tools: Read, Grep, Glob\n",
+    "text": "tools: Read, Grep, Glob, Write\n",
+    "expect": "plugins/grok/agents/gm-explorer.md: a role that must change nothing needs the line tools: Read, Grep, Glob"
+  },
+  {
+    "name": "a Grok role has a skills line",
+    "file": "plugins/grok/agents/gm-developer.md",
+    "change": "replace-rendered",
+    "old": "model: inherit\n",
+    "text": "model: inherit\nskills:\n  - gm-engineer:gm-tdd\n",
+    "expect": "plugins/grok/agents/gm-developer.md: has a line that does nothing in Grok Build: skills:"
+  },
+  {
+    "name": "a Grok role has a readonly line",
+    "file": "plugins/grok/agents/gm-developer.md",
+    "change": "replace-rendered",
+    "old": "model: inherit\n",
+    "text": "model: inherit\nreadonly: true\n",
+    "expect": "plugins/grok/agents/gm-developer.md: has a line that does nothing in Grok Build: readonly:"
+  },
+  {
+    "name": "a Grok role has a disallowedTools line",
+    "file": "plugins/grok/agents/gm-developer.md",
+    "change": "replace-rendered",
+    "old": "model: inherit\n",
+    "text": "model: inherit\ndisallowedTools: Write\n",
+    "expect": "plugins/grok/agents/gm-developer.md: has a line that does nothing in Grok Build: disallowedTools:"
+  },
+  {
+    "name": "a Grok role has a permissionMode line",
+    "file": "plugins/grok/agents/gm-developer.md",
+    "change": "replace-rendered",
+    "old": "model: inherit\n",
+    "text": "model: inherit\npermissionMode: plan\n",
+    "expect": "plugins/grok/agents/gm-developer.md: has a line that does nothing in Grok Build: permissionMode:"
+  },
+  {
+    "name": "a Grok role is not told to read one of its skills",
+    "file": "plugins/grok/agents/gm-developer.md",
+    "change": "replace-rendered",
+    "old": "Read ${GROK_PLUGIN_ROOT}/skills/gm-debug/SKILL.md and follow it.\n",
+    "text": "",
+    "expect": "plugins/grok/agents/gm-developer.md: does not tell the role to read its skill gm-debug"
+  },
+  {
+    "name": "a Grok role does not say that the changing tools stay callable",
+    "file": "plugins/grok/agents/gm-explorer.md",
+    "change": "replace-rendered",
+    "old": " Grok Build does not keep it from the tools of the connected MCP servers,",
+    "text": " It has no other tools,",
+    "expect": "plugins/grok/agents/gm-explorer.md: does not say what Grok Build does not enforce"
+  },
+  {
+    "name": "the Grok test engineer does not say that it can edit files",
+    "file": "plugins/grok/agents/gm-test-engineer.md",
+    "change": "replace-rendered",
+    "old": "Edit no product file. Grok Build does not keep this role from editing one:",
+    "text": "Edit no product file.",
+    "expect": "plugins/grok/agents/gm-test-engineer.md: does not say what Grok Build does not enforce"
+  },
+  {
+    "name": "a text for Grok names the Claude variable",
+    "file": "plugins/grok/skills/gm-develop/SKILL.md",
+    "change": "replace-rendered",
+    "old": "Read ${GROK_PLUGIN_ROOT}/foundation/constitution.md",
+    "text": "Read ${CLAUDE_PLUGIN_ROOT}/foundation/constitution.md",
+    "expect": "plugins/grok/skills/gm-develop/SKILL.md: is only right in Claude Code: CLAUDE_PLUGIN_ROOT"
+  },
+  {
+    "name": "a text for Grok names a folder of Claude Code",
+    "file": "plugins/grok/foundation/REFRESH.md",
+    "change": "replace-rendered",
+    "old": "Report a difference;",
+    "text": "Look at .claude/settings.json and report a difference;",
+    "expect": "plugins/grok/foundation/REFRESH.md: is only right in Claude Code: .claude/"
+  },
+  {
+    "name": "a text for Grok names a command of Claude Code",
+    "file": "plugins/grok/foundation/REFRESH.md",
+    "change": "replace-rendered",
+    "old": "Report a difference;",
+    "text": "Run claude plugin list and report a difference;",
+    "expect": "plugins/grok/foundation/REFRESH.md: is only right in Claude Code: claude plugin"
+  },
+  {
+    "name": "a capability skill names the folder of the plugin as Grok does",
+    "file": "base/skills/gm-tdd/SKILL.md",
+    "change": "replace",
+    "old": "Read the approved constitution",
+    "text": "Read ${GROK_PLUGIN_ROOT}/foundation/constitution.md",
+    "expect": "plugins/grok/skills/gm-tdd/SKILL.md: a capability skill must not name the folder of the plugin"
+  },
+  {
+    "name": "the Grok variable is in a document Grok Build does not change",
+    "file": "providers/plugin/REFRESH.md",
+    "change": "replace",
+    "old": "Use gm-knowledge-refresh",
+    "text": "Use ${GROK_PLUGIN_ROOT} and gm-knowledge-refresh",
+    "expect": "plugins/grok/foundation/REFRESH.md: has the plugin variable"
+  },
+  {
+    "name": "the Grok bootstrap does not say where the foundation is",
+    "file": "providers/plugin/gm-bootstrap.grok.md",
+    "change": "replace",
+    "old": "is ${GROK_PLUGIN_ROOT}/foundation.",
+    "text": "is in the plugin.",
+    "expect": "plugins/grok/skills/gm-bootstrap/SKILL.md: does not say where <foundation> is"
+  },
+  {
+    "name": "a Grok workflow takes the models of another client",
+    "file": "providers/plugin/changes.grok.json",
+    "change": "replace",
+    "old": "the model that models.grok in the profile names",
+    "text": "the model that models.cursor in the profile names",
+    "expect": "plugins/grok/skills/gm-develop/SKILL.md: does not take the model of a role from models.grok"
+  },
+  {
+    "name": "a text the Grok package has to change was reworded",
+    "file": "providers/plugin/REFRESH.md",
+    "change": "replace",
+    "old": "names this release and no other",
+    "text": "names only this release",
+    "expect": "changes.grok.json: providers/plugin/REFRESH.md has this text 0 times, not once"
+  },
+  {
+    "name": "the Grok package leaves out a file that is not there",
+    "file": "bootstrap/documentation-audit.md",
+    "change": "remove",
+    "expect": ".engineering/bootstrap/documentation-audit.md: left out of the plugin for Grok Build, but nothing puts it there"
+  },
+  {
+    "name": "a Grok workflow does not stop at an override or a specialist",
+    "file": "plugins/grok/skills/gm-verify/SKILL.md",
+    "change": "replace-rendered",
+    "old": "Stop and report the entries when",
+    "text": "Report the entries when",
+    "expect": "plugins/grok/skills/gm-verify/SKILL.md: does not have the exact text about overrides and specialists"
+  },
+  {
+    "name": "the Grok workflows say nothing about overrides and specialists",
+    "file": "providers/plugin/changes.grok.json",
+    "change": "replace",
+    "old": "Then read agentOverrides and workflowExtensions in the profile, before the first step. Role overrides and specialists are not available in Grok Build in this version. Stop and report the entries when agentOverrides names a role that this workflow starts, whatever client its path is for, or when an entry of workflowExtensions for this workflow names a role that `agents` in {{foundation}}/foundation.json does not list. Do not start the role of the plugin in its place, and do not leave out the step. Before this workflow starts or continues another one, check that one in the same way.\\n\\n",
+    "text": "",
+    "expect": "plugins/grok/skills/gm-develop/SKILL.md: does not have the exact text about overrides and specialists"
+  },
+  {
+    "name": "a Grok workflow counts an override as its base role",
+    "file": "plugins/grok/skills/gm-verify/SKILL.md",
+    "change": "replace-rendered",
+    "old": "`This role changes nothing.`",
+    "text": "`This role changes nothing.` An override or a specialist counts as its base role.",
+    "expect": "plugins/grok/skills/gm-verify/SKILL.md: does not have the exact text about the roles that must change nothing"
+  },
+  {
+    "name": "a Claude workflow does not say how an override counts",
+    "file": "plugins/claude/skills/gm-verify/SKILL.md",
+    "change": "replace-rendered",
+    "old": " An override or a specialist counts as its base role.",
+    "text": "",
+    "expect": "plugins/claude/skills/gm-verify/SKILL.md: does not have the exact text about the roles that must change nothing"
+  },
+  {
+    "name": "a Grok workflow starts a role with another tool",
+    "file": "plugins/grok/skills/gm-verify/SKILL.md",
+    "change": "replace-rendered",
+    "old": "subagents, `Task`,",
+    "text": "subagents, `spawn_subagent`,",
+    "expect": "plugins/grok/skills/gm-verify/SKILL.md: does not start a role with the tool Task as the type gm-engineer:gm-<role>"
+  },
+  {
+    "name": "a Grok workflow starts a role by its short name",
+    "file": "plugins/grok/skills/gm-verify/SKILL.md",
+    "change": "replace-rendered",
+    "old": "as the type gm-engineer:gm-<role>.",
+    "text": "as the type gm-<role>.",
+    "expect": "plugins/grok/skills/gm-verify/SKILL.md: does not start a role with the tool Task as the type gm-engineer:gm-<role>"
+  },
+  {
+    "name": "a Grok role has no model line",
+    "file": "plugins/grok/agents/gm-developer.md",
+    "change": "replace-rendered",
+    "old": "model: inherit\n",
+    "text": "",
+    "expect": "plugins/grok/agents/gm-developer.md: needs model: inherit and no other model line"
+  },
+  {
+    "name": "a Grok role names a model",
+    "file": "plugins/grok/agents/gm-developer.md",
+    "change": "replace-rendered",
+    "old": "model: inherit\n",
+    "text": "model: some-model\n",
+    "expect": "plugins/grok/agents/gm-developer.md: needs model: inherit and no other model line"
+  },
+  {
+    "name": "a Grok role is told that its permission is enforced",
+    "file": "plugins/grok/agents/gm-explorer.md",
+    "change": "replace-rendered",
+    "old": "Permission intent: read-only. Do not",
+    "text": "Permission intent: read-only. Enforce through native runtime configuration; do not",
+    "expect": "plugins/grok/agents/gm-explorer.md: says that the harness enforces the permission intent"
+  },
+  {
+    "name": "the Grok research specialist does not say that it has no web tool",
+    "file": "plugins/grok/agents/gm-research-specialist.md",
+    "change": "replace-rendered",
+    "old": "The tools line of this role gives it no web tool in Grok Build. When the task needs one, report a blocker.\n",
+    "text": "",
+    "expect": "plugins/grok/agents/gm-research-specialist.md: does not say that it has no web tool"
+  },
+  {
+    "name": "the Grok template names another client",
+    "file": "plugins/grok/foundation/templates/profile.json",
+    "change": "replace-rendered",
+    "old": "    \"grok\"\n  ],",
+    "text": "    \"claude\",\n    \"grok\"\n  ],",
+    "expect": "plugins/grok/foundation/templates/profile.json: providers must be exactly grok"
+  },
+  {
+    "name": "the Grok template has no model for a role",
+    "file": "plugins/grok/foundation/templates/profile.json",
+    "change": "replace-rendered",
+    "old": "      \"evaluator\": { \"model\": \"inherit\" },\n",
+    "text": "",
+    "expect": "plugins/grok/foundation/templates/profile.json: models.grok must have every role of the plugin on inherit"
+  },
+  {
+    "name": "the Grok template does not match the schema",
+    "file": "plugins/grok/foundation/templates/profile.json",
+    "change": "replace-rendered",
+    "old": "\"models\": {",
+    "text": "\"modelz\": {",
+    "expect": "plugins/grok/foundation/templates/profile.json: has no models"
+  },
+  {
+    "name": "the Grok model selection is no longer limited to grok",
+    "file": "base/skills/gm-model-selection/SKILL.md",
+    "change": "replace",
+    "old": "Do this for each client in",
+    "text": "Do so for each client in",
+    "expect": "changes.grok.json: base/skills/gm-model-selection/SKILL.md has this text 0 times, not once"
+  }
+]

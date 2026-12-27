@@ -1,0 +1,181 @@
+{
+  "status": "reviewed",
+  "revisions": {
+    "Product.A": "1111111111111111111111111111111111111111"
+  },
+  "areas": {
+    "architecture": {
+      "status": "assessed",
+      "evidence": [
+        "Read"
+      ],
+      "strengths": [
+        "Clear"
+      ],
+      "limitations": [
+        "None known"
+      ]
+    },
+    "instructions": {
+      "status": "assessed",
+      "evidence": [
+        "Read"
+      ],
+      "strengths": [
+        "Clear"
+      ],
+      "limitations": [
+        "None known"
+      ]
+    },
+    "documentation": {
+      "status": "assessed",
+      "evidence": [
+        "Read"
+      ],
+      "strengths": [
+        "Clear"
+      ],
+      "limitations": [
+        "None known"
+      ]
+    },
+    "build-ci": {
+      "status": "assessed",
+      "evidence": [
+        "Read"
+      ],
+      "strengths": [
+        "Clear"
+      ],
+      "limitations": [
+        "None known"
+      ]
+    },
+    "dependencies": {
+      "status": "assessed",
+      "evidence": [
+        "Read"
+      ],
+      "strengths": [
+        "Clear"
+      ],
+      "limitations": [
+        "None known"
+      ]
+    },
+    "testing": {
+      "status": "assessed",
+      "evidence": [
+        "Read"
+      ],
+      "strengths": [
+        "Clear"
+      ],
+      "limitations": [
+        "None known"
+      ]
+    },
+    "ai-readiness": {
+      "status": "assessed",
+      "evidence": [
+        "Read"
+      ],
+      "strengths": [
+        "Clear"
+      ],
+      "limitations": [
+        "None known"
+      ]
+    },
+    "parallel-delivery": {
+      "status": "assessed",
+      "evidence": [
+        "Read"
+      ],
+      "strengths": [
+        "Clear"
+      ],
+      "limitations": [
+        "None known"
+      ]
+    },
+    "governance": {
+      "status": "assessed",
+      "evidence": [
+        "Read"
+      ],
+      "strengths": [
+        "Clear"
+      ],
+      "limitations": [
+        "None known"
+      ]
+    },
+    "git-autonomy": {
+      "status": "assessed",
+      "evidence": [
+        "Read"
+      ],
+      "strengths": [
+        "Clear"
+      ],
+      "limitations": [
+        "None known"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "id": "duplicate-ci",
+      "area": "build-ci",
+      "classification": "confirmed",
+      "repositories": [
+        "Product.A"
+      ],
+      "evidence": [
+        "Two runs per commit"
+      ],
+      "benefit": "Fewer minutes",
+      "effort": "Small",
+      "risk": "Low",
+      "priority": "medium",
+      "dependsOn": [],
+      "approach": "One trigger",
+      "disposition": "propose"
+    },
+    {
+      "id": "copied-instructions",
+      "area": "instructions",
+      "classification": "confirmed",
+      "repositories": [
+        "Product.A"
+      ],
+      "evidence": [
+        "Resolved 2026-01-15: CLAUDE.md no longer repeats AGENTS.md and only imports AGENTS.md at 1111111111111111111111111111111111111111"
+      ],
+      "benefit": "Each rule has one source",
+      "effort": "None left",
+      "risk": "None known",
+      "priority": "medium",
+      "dependsOn": [],
+      "approach": "Done: CLAUDE.md imports AGENTS.md; the copied text was removed",
+      "disposition": "done"
+    }
+  ],
+  "gitPolicy": {
+    "recommendedMode": "interactive",
+    "rationale": "Rules not migrated",
+    "legacyRules": [
+      {
+        "source": "AGENTS.md",
+        "action": "migrate",
+        "reason": "Per-command prompts",
+        "destination": "AGENTS.md"
+      }
+    ],
+    "capabilityGaps": [
+      "No tool for tags"
+    ]
+  }
+}

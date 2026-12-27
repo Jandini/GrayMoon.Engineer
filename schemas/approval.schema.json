@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$comment": "Reference only: describes the retired model of tools/engineering.py, in which a record in a file could grant operations and a merge. That contradicts the current rules (docs/git-autonomy.md). Not delivered to a workspace.",
+  "title": "approval",
+  "type": "object",
+  "required": [
+    "approvedBy",
+    "evidence"
+  ],
+  "properties": {
+    "approvedBy": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "digest": {
+      "type": "string"
+    },
+    "revisions": {
+      "type": "object"
+    }
+  }
+}

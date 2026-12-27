@@ -1,0 +1,644 @@
+{
+  "profileVersion": 3,
+  "foundation": {
+    "version": "0.0.0",
+    "revision": "1111111111111111111111111111111111111111"
+  },
+  "repositories": [
+    {
+      "name": "Product.A",
+      "reference": false,
+      "revision": "2222222222222222222222222222222222222222"
+    },
+    {
+      "name": "Vendor",
+      "reference": true,
+      "revision": null
+    }
+  ],
+  "providers": [
+    "claude",
+    "cursor",
+    "grok",
+    "codex"
+  ],
+  "optionalSkills": [
+    "gm-tracker"
+  ],
+  "tracker": {
+    "provider": "github",
+    "repository": "example/product",
+    "note": "Writes on request"
+  },
+  "domains": [
+    {
+      "id": "contracts",
+      "owner": "Product.A",
+      "architecture": "docs/architecture/contracts.md",
+      "evidence": [
+        "src/Contracts"
+      ]
+    }
+  ],
+  "customSkills": [
+    {
+      "id": "workspace-wire-format",
+      "responsibility": "wire-format",
+      "domain": "contracts",
+      "output": "wire format evidence",
+      "evidence": [
+        "src/Contracts/Wire"
+      ]
+    }
+  ],
+  "specializations": [
+    {
+      "id": "contract-reviewer",
+      "extends": "technical-reviewer",
+      "skills": [
+        "workspace-wire-format"
+      ],
+      "activation": "A contract changes",
+      "gates": [
+        "contract-review"
+      ],
+      "evidence": [
+        "src/Contracts"
+      ]
+    }
+  ],
+  "agentOverrides": [
+    {
+      "path": ".claude/agents/gm-integrator.md",
+      "reason": "gm-tracker for the integrator"
+    }
+  ],
+  "models": {
+    "claude": {
+      "lead": {
+        "model": "opus"
+      },
+      "explorer": {
+        "model": "sonnet"
+      },
+      "architect": {
+        "model": "fable"
+      },
+      "planner": {
+        "model": "sonnet"
+      },
+      "developer": {
+        "model": "opus"
+      },
+      "spec-reviewer": {
+        "model": "fable"
+      },
+      "technical-reviewer": {
+        "model": "fable"
+      },
+      "test-engineer": {
+        "model": "sonnet"
+      },
+      "documentation-steward": {
+        "model": "sonnet"
+      },
+      "delivery-reviewer": {
+        "model": "fable"
+      },
+      "integrator": {
+        "model": "sonnet"
+      },
+      "evaluator": {
+        "model": "sonnet"
+      },
+      "context-manager": {
+        "model": "sonnet"
+      },
+      "research-specialist": {
+        "model": "opus"
+      },
+      "contract-reviewer": {
+        "model": "fable"
+      }
+    },
+    "cursor": {
+      "lead": {
+        "model": "example-opus-high"
+      },
+      "explorer": {
+        "model": "inherit",
+        "reason": "No family of the tier is available"
+      },
+      "architect": {
+        "model": "example-opus-high",
+        "reason": "fable is excluded in Cursor"
+      },
+      "planner": {
+        "model": "inherit",
+        "reason": "No family of the tier is available"
+      },
+      "developer": {
+        "model": "example-opus-high"
+      },
+      "spec-reviewer": {
+        "model": "example-opus-high",
+        "reason": "fable is excluded in Cursor"
+      },
+      "technical-reviewer": {
+        "model": "example-opus-high",
+        "reason": "fable is excluded in Cursor"
+      },
+      "test-engineer": {
+        "model": "inherit",
+        "reason": "No family of the tier is available"
+      },
+      "documentation-steward": {
+        "model": "inherit",
+        "reason": "No family of the tier is available"
+      },
+      "delivery-reviewer": {
+        "model": "example-opus-high",
+        "reason": "fable is excluded in Cursor"
+      },
+      "integrator": {
+        "model": "inherit",
+        "reason": "No family of the tier is available"
+      },
+      "evaluator": {
+        "model": "inherit",
+        "reason": "No family of the tier is available"
+      },
+      "context-manager": {
+        "model": "inherit",
+        "reason": "No family of the tier is available"
+      },
+      "research-specialist": {
+        "model": "example-opus-high"
+      },
+      "contract-reviewer": {
+        "model": "example-opus-high",
+        "reason": "fable is excluded in Cursor"
+      }
+    },
+    "grok": {
+      "lead": {
+        "model": "example-grok-model",
+        "reason": "The person named it"
+      },
+      "explorer": {
+        "model": "example-grok-model",
+        "reason": "The person named it"
+      },
+      "architect": {
+        "model": "example-grok-model",
+        "reason": "The person named it"
+      },
+      "planner": {
+        "model": "example-grok-model",
+        "reason": "The person named it"
+      },
+      "developer": {
+        "model": "example-grok-model",
+        "reason": "The person named it"
+      },
+      "spec-reviewer": {
+        "model": "example-grok-model",
+        "reason": "The person named it"
+      },
+      "technical-reviewer": {
+        "model": "example-grok-model",
+        "reason": "The person named it"
+      },
+      "test-engineer": {
+        "model": "example-grok-model",
+        "reason": "The person named it"
+      },
+      "documentation-steward": {
+        "model": "example-grok-model",
+        "reason": "The person named it"
+      },
+      "delivery-reviewer": {
+        "model": "example-grok-model",
+        "reason": "The person named it"
+      },
+      "integrator": {
+        "model": "example-grok-model",
+        "reason": "The person named it"
+      },
+      "evaluator": {
+        "model": "example-grok-model",
+        "reason": "The person named it"
+      },
+      "context-manager": {
+        "model": "example-grok-model",
+        "reason": "The person named it"
+      },
+      "research-specialist": {
+        "model": "example-grok-model",
+        "reason": "The person named it"
+      },
+      "contract-reviewer": {
+        "model": "example-grok-model",
+        "reason": "The person named it"
+      }
+    },
+    "codex": {
+      "lead": {
+        "model": "example-codex-model",
+        "reason": "The person named it"
+      },
+      "explorer": {
+        "model": "example-codex-model",
+        "reason": "The person named it"
+      },
+      "architect": {
+        "model": "example-codex-model",
+        "reason": "The person named it"
+      },
+      "planner": {
+        "model": "example-codex-model",
+        "reason": "The person named it"
+      },
+      "developer": {
+        "model": "example-codex-model",
+        "reason": "The person named it"
+      },
+      "spec-reviewer": {
+        "model": "example-codex-model",
+        "reason": "The person named it"
+      },
+      "technical-reviewer": {
+        "model": "example-codex-model",
+        "reason": "The person named it"
+      },
+      "test-engineer": {
+        "model": "example-codex-model",
+        "reason": "The person named it"
+      },
+      "documentation-steward": {
+        "model": "example-codex-model",
+        "reason": "The person named it"
+      },
+      "delivery-reviewer": {
+        "model": "example-codex-model",
+        "reason": "The person named it"
+      },
+      "integrator": {
+        "model": "example-codex-model",
+        "reason": "The person named it"
+      },
+      "evaluator": {
+        "model": "example-codex-model",
+        "reason": "The person named it"
+      },
+      "context-manager": {
+        "model": "example-codex-model",
+        "reason": "The person named it"
+      },
+      "research-specialist": {
+        "model": "example-codex-model",
+        "reason": "The person named it"
+      },
+      "contract-reviewer": {
+        "model": "example-codex-model",
+        "reason": "The person named it"
+      }
+    }
+  },
+  "modelExclusions": [
+    {
+      "client": "cursor",
+      "family": "fable",
+      "reason": "No agreement about data retention"
+    },
+    {
+      "client": "grok",
+      "family": "example",
+      "reason": "No agreement about data retention"
+    },
+    {
+      "client": "codex",
+      "family": "example",
+      "reason": "No agreement about data retention"
+    }
+  ],
+  "modelCheck": {
+    "claude": {
+      "source": "person",
+      "date": "2026-01-02",
+      "agents": {
+        "lead": {
+          "outcome": "not-checked",
+          "note": "Nobody looked"
+        },
+        "explorer": {
+          "outcome": "not-checked",
+          "note": "Nobody looked"
+        },
+        "architect": {
+          "outcome": "expected-ran"
+        },
+        "planner": {
+          "outcome": "not-checked",
+          "note": "Nobody looked"
+        },
+        "developer": {
+          "outcome": "not-checked",
+          "note": "Nobody looked"
+        },
+        "spec-reviewer": {
+          "outcome": "not-checked",
+          "note": "Nobody looked"
+        },
+        "technical-reviewer": {
+          "outcome": "not-checked",
+          "note": "Nobody looked"
+        },
+        "test-engineer": {
+          "outcome": "not-checked",
+          "note": "Nobody looked"
+        },
+        "documentation-steward": {
+          "outcome": "not-checked",
+          "note": "Nobody looked"
+        },
+        "delivery-reviewer": {
+          "outcome": "not-checked",
+          "note": "Nobody looked"
+        },
+        "integrator": {
+          "outcome": "not-checked",
+          "note": "Nobody looked"
+        },
+        "evaluator": {
+          "outcome": "not-checked",
+          "note": "Nobody looked"
+        },
+        "context-manager": {
+          "outcome": "not-checked",
+          "note": "Nobody looked"
+        },
+        "research-specialist": {
+          "outcome": "not-checked",
+          "note": "Nobody looked"
+        },
+        "contract-reviewer": {
+          "outcome": "not-checked",
+          "note": "Nobody looked"
+        }
+      }
+    },
+    "cursor": {
+      "source": "client-command",
+      "date": "2026-01-02",
+      "agents": {
+        "lead": {
+          "outcome": "not-checked",
+          "note": "Nobody looked"
+        },
+        "explorer": {
+          "outcome": "not-checked",
+          "note": "Nobody looked"
+        },
+        "architect": {
+          "outcome": "another-ran",
+          "note": "The main model ran"
+        },
+        "planner": {
+          "outcome": "not-checked",
+          "note": "Nobody looked"
+        },
+        "developer": {
+          "outcome": "not-checked",
+          "note": "Nobody looked"
+        },
+        "spec-reviewer": {
+          "outcome": "not-checked",
+          "note": "Nobody looked"
+        },
+        "technical-reviewer": {
+          "outcome": "not-checked",
+          "note": "Nobody looked"
+        },
+        "test-engineer": {
+          "outcome": "not-checked",
+          "note": "Nobody looked"
+        },
+        "documentation-steward": {
+          "outcome": "not-checked",
+          "note": "Nobody looked"
+        },
+        "delivery-reviewer": {
+          "outcome": "not-checked",
+          "note": "Nobody looked"
+        },
+        "integrator": {
+          "outcome": "not-checked",
+          "note": "Nobody looked"
+        },
+        "evaluator": {
+          "outcome": "not-checked",
+          "note": "Nobody looked"
+        },
+        "context-manager": {
+          "outcome": "not-checked",
+          "note": "Nobody looked"
+        },
+        "research-specialist": {
+          "outcome": "not-checked",
+          "note": "Nobody looked"
+        },
+        "contract-reviewer": {
+          "outcome": "not-checked",
+          "note": "Nobody looked"
+        }
+      }
+    },
+    "grok": {
+      "source": "person",
+      "date": "2026-01-02",
+      "agents": {
+        "lead": {
+          "outcome": "not-checked",
+          "note": "Nobody looked"
+        },
+        "explorer": {
+          "outcome": "not-checked",
+          "note": "Nobody looked"
+        },
+        "architect": {
+          "outcome": "not-checked",
+          "note": "Nobody looked"
+        },
+        "planner": {
+          "outcome": "not-checked",
+          "note": "Nobody looked"
+        },
+        "developer": {
+          "outcome": "not-checked",
+          "note": "Nobody looked"
+        },
+        "spec-reviewer": {
+          "outcome": "not-checked",
+          "note": "Nobody looked"
+        },
+        "technical-reviewer": {
+          "outcome": "not-checked",
+          "note": "Nobody looked"
+        },
+        "test-engineer": {
+          "outcome": "not-checked",
+          "note": "Nobody looked"
+        },
+        "documentation-steward": {
+          "outcome": "not-checked",
+          "note": "Nobody looked"
+        },
+        "delivery-reviewer": {
+          "outcome": "not-checked",
+          "note": "Nobody looked"
+        },
+        "integrator": {
+          "outcome": "not-checked",
+          "note": "Nobody looked"
+        },
+        "evaluator": {
+          "outcome": "not-checked",
+          "note": "Nobody looked"
+        },
+        "context-manager": {
+          "outcome": "not-checked",
+          "note": "Nobody looked"
+        },
+        "research-specialist": {
+          "outcome": "not-checked",
+          "note": "Nobody looked"
+        },
+        "contract-reviewer": {
+          "outcome": "not-checked",
+          "note": "Nobody looked"
+        }
+      }
+    },
+    "codex": {
+      "source": "person",
+      "date": "2026-01-02",
+      "agents": {
+        "lead": {
+          "outcome": "not-checked",
+          "note": "Nobody looked"
+        },
+        "explorer": {
+          "outcome": "not-checked",
+          "note": "Nobody looked"
+        },
+        "architect": {
+          "outcome": "not-checked",
+          "note": "Nobody looked"
+        },
+        "planner": {
+          "outcome": "not-checked",
+          "note": "Nobody looked"
+        },
+        "developer": {
+          "outcome": "not-checked",
+          "note": "Nobody looked"
+        },
+        "spec-reviewer": {
+          "outcome": "not-checked",
+          "note": "Nobody looked"
+        },
+        "technical-reviewer": {
+          "outcome": "not-checked",
+          "note": "Nobody looked"
+        },
+        "test-engineer": {
+          "outcome": "not-checked",
+          "note": "Nobody looked"
+        },
+        "documentation-steward": {
+          "outcome": "not-checked",
+          "note": "Nobody looked"
+        },
+        "delivery-reviewer": {
+          "outcome": "not-checked",
+          "note": "Nobody looked"
+        },
+        "integrator": {
+          "outcome": "not-checked",
+          "note": "Nobody looked"
+        },
+        "evaluator": {
+          "outcome": "not-checked",
+          "note": "Nobody looked"
+        },
+        "context-manager": {
+          "outcome": "not-checked",
+          "note": "Nobody looked"
+        },
+        "research-specialist": {
+          "outcome": "not-checked",
+          "note": "Nobody looked"
+        },
+        "contract-reviewer": {
+          "outcome": "not-checked",
+          "note": "Nobody looked"
+        }
+      }
+    }
+  },
+  "workflowExtensions": [
+    {
+      "workflow": "develop",
+      "id": "contract-review",
+      "after": "review",
+      "role": "contract-reviewer",
+      "skill": "workspace-wire-format",
+      "reason": "Consumers depend on it",
+      "requiresHuman": false,
+      "postDelivery": false
+    }
+  ],
+  "instructionMigration": [
+    {
+      "owner": "Product.A",
+      "path": "CLAUDE.md",
+      "action": "consolidate",
+      "reason": "Copy of AGENTS.md. Still open: the build section",
+      "state": "partly-done",
+      "destinationOwner": "Product.A",
+      "destinationPath": "AGENTS.md"
+    },
+    {
+      "owner": "Product.A",
+      "path": "AGENTS.md",
+      "action": "retain",
+      "reason": "The local rules. The build section names a removed script",
+      "state": "partly-done"
+    }
+  ],
+  "analysis": {
+    "status": "reviewed",
+    "coverage": [
+      "Product.A"
+    ],
+    "gaps": [
+      "Vendor not read"
+    ],
+    "graph": "fresh",
+    "documentationAudit": "reviewed",
+    "instructionAudit": "reviewed"
+  },
+  "autonomyPolicy": {
+    "mode": "autonomous-delivery",
+    "rationale": "Trial evaluated",
+    "migrationStatus": "completed",
+    "migrationEvidence": [
+      "Rules moved to AGENTS.md"
+    ],
+    "runtimeEvidence": [
+      "Refusal seen without an authorization",
+      "A merge ran under the standing approval the person switched on in GrayMoon"
+    ]
+  }
+}
