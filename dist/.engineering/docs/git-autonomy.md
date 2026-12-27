@@ -8,6 +8,7 @@ GrayMoon owns workspace operations and enforces who may run them. This foundatio
 |---|---|
 | Read status, changes and CI | The client's own permissions |
 | Create a Feature, change local files in it | The client's own permissions, for work a person asked for |
+| Commit in a Feature | The client's own permissions, when `access` holds `commit_in_features` or `commit`. Otherwise as the next row |
 | Commit, push, open pull requests and update dependencies in a Feature | An approved work authorization, or the person's explicit request for that action when the client cannot ask for one |
 | The same in the main checkouts | The person's explicit request for that action, and only as far as the client's own permissions go. A work authorization never covers them |
 | Merge, or remove a leftover Feature with gm_merge | GrayMoon decides: the run waits for a person on the Agents page, or it runs under a standing approval the person switched on in GrayMoon |
@@ -21,7 +22,7 @@ All of it goes through gm_ tools. Raw `git commit`, `git push` and `gh` merges a
 
 A work authorization lets one client commit and push in one Feature until a time. A person approves it on the Agents page in GrayMoon; the agent can only ask. In a workflow without a work item (refresh) the approved proposal in `.graymoon/<workflow id>/proposal.md` stands for the approved specification below, and the files and blob hashes it lists for `scope` (work-items.md, Without a work item).
 
-1. **Probe.** Call gm_workspace_status with the Feature's folder as `path`. `elevatable` lists the operations this client may ask for; `authorization` shows a request or an approval that is already open. In the default view both stand beside `access`; in the contexts view they are inside it. When `elevatable` is missing or empty, stay interactive (below).
+1. **Probe.** Call gm_workspace_status with the Feature's folder as `path`. `elevatable` lists the operations this client may ask for; `authorization` shows a request or an approval that is already open. In the default view both stand beside `access`; in the contexts view they are inside it. When `elevatable` is missing or empty, stay interactive (below). When `access` holds `commit_in_features`, commits in the Feature need no authorization and no question; `elevatable` then names only push, and the steps below are for the push.
 2. **Ask once, after the specification is approved** and in the Feature that holds it: gm_authorization with `action` request, `workspaceId`, `contextId` of the Feature and `operations`. Ask only for what the work needs; push includes commit. `hours` (1 to 8) shortens the default of 8. `note` tells the person which work item and approved scope this is for, in at most 500 characters.
 3. **Go on working.** Tell the person once that the request is on the Agents page in GrayMoon. Planning, context and implementation need no commit right. Read the state before the first commit: `action` get with `authorizationId`. While it is `awaiting_approval`, do first what needs no commit; when nothing else is left, wait with `waitMs` (at most 45000), again until the state changes. An undecided request expires after about 30 minutes. If the person writes "approved" in the chat, point to the Agents page; only the state counts.
 4. **Act on the state**, and follow `nextAction` when the answer carries one:
