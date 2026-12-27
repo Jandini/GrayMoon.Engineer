@@ -126,10 +126,11 @@
   ],
   "rules": [
     "Use the approved constitution, actual feature context and scoped permissions",
-    "Entry point and mode are not authorization. A person approves the specification; commit and push need an approved work authorization or, without that capability, the person's explicit request; GrayMoon decides about every merge. See docs/git-autonomy.md.",
+    "Entry point and mode are not authorization. A person approves the specification; in a Feature the client commits by its own permission (`access` in gm_workspace_status) without a request; a push there needs that permission or an approved work authorization; what neither covers, and everything in the main checkouts, needs the person's explicit request; GrayMoon decides about every merge. See docs/git-autonomy.md.",
     "Follow step skill and role; do not invent completion evidence",
     "Park blocked dependent work; keep the handoff note current; continue unrelated approved work",
     "Commit, push, pull requests and merges go through gm_ tools only; when no gm_ tool can do it, stop and say so. Destructive cleanup is separately authorized.",
+    "During implement the lead commits each finished task whose tests pass, in one gm_changes_commit call for all repositories; the commit step takes what is left and is done without a commit when nothing is. See docs/git-autonomy.md, Commits while the work goes on.",
     "The gates run against committed revisions: every change is committed in the Feature before scope-hashes. A finding leads to a new commit, and scope-hashes and the affected gates run again for that revision.",
     "After verify the lead sets gates-passed with the last gate entries, and the integrator commits the record. That commit goes out with the one push of publish-and-revalidate. ready-for-integration is a check the delivery reviewer performs and reports; it writes nothing.",
     "publish-and-revalidate is the push, the pull request and CI. When it creates a commit (a dependency version), or an update from upstream does, the affected gates run again before readiness. Do not publish merely to satisfy a step.",

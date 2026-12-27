@@ -50,7 +50,7 @@
     "Work in a Feature; no work item is needed",
     "Never guess what a client offers and never derive a model id",
     "Write only the models, exclusions and check of the profile and the model line of the workspace's own agent files",
-    "Entry point and mode are not authorization. Commit only on the person's explicit request, through gm_ tools.",
+    "Entry point and mode are not authorization. In a Feature commit by the client's own permission, in the main checkouts only on the person's explicit request; always through gm_ tools.",
     "A model nobody saw running is not checked"
   ]
 }

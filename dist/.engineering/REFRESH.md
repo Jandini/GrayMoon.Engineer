@@ -65,6 +65,6 @@ Work in a GrayMoon Feature; no work item is needed. The reading steps may run on
    verify .engineering/manifest.json .
    ```
 7. Commit in the Feature and have the result reviewed. The test engineer writes `changed-files.txt` and `changes.patch` to `.graymoon/refresh/`, as .engineering/docs/work-items.md says for a workflow without a work item, and the delivery reviewer compares them with `proposal.md`. No file in that folder is ever committed.
-8. Publish and merge the Feature with the last steps of the workflow. The push needs a work authorization that names push, or the person's explicit request; GrayMoon decides about the merge. Without a permission to push, stop, release the work authorization and report that the result is committed in the Feature and not delivered.
+8. Publish and merge the Feature with the last steps of the workflow. The push needs push in `access` of gm_workspace_status, an approved work authorization that names push, or the person's explicit request; GrayMoon decides about the merge. While a request is awaiting_approval, wait for the decision first. Without a permission to push, stop, release the work authorization and report that the result is committed in the Feature and not delivered.
 
 Keep approved policies and the profiles of open Features as they are.
