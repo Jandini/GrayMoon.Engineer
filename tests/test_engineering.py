@@ -19,9 +19,9 @@ class FoundationTests(unittest.TestCase):
         self.addCleanup(self.tmp.cleanup)
         self.root=Path(self.tmp.name)
         (self.root/"Product").mkdir()
-        (self.root/"GrayMoon.Engineering").mkdir()
+        (self.root/"GrayMoon.Engineer").mkdir()
         (self.root/"Product/app.csproj").write_text("<Project><PropertyGroup><TargetFramework>net10.0</TargetFramework><PublishAot>true</PublishAot></PropertyGroup></Project>",encoding="utf-8")
-        (self.root/"graymoon.json").write_text(json.dumps({"repositories":[{"name":"Product"},{"name":"GrayMoon.Engineering","reference":True}]}),encoding="utf-8")
+        (self.root/"graymoon.json").write_text(json.dumps({"repositories":[{"name":"Product"},{"name":"GrayMoon.Engineer","reference":True}]}),encoding="utf-8")
     def review_assessment(self,p):
         a=p["workspaceAssessment"]
         a["status"]="reviewed"
@@ -42,14 +42,14 @@ class FoundationTests(unittest.TestCase):
     def test_inventory_excludes_foundation(self):
         i=e.inventory(self.root)
         self.assertEqual([r["name"] for r in i["repositories"]],["Product"])
-        self.assertEqual(i["excluded"][0]["name"],"GrayMoon.Engineering")
+        self.assertEqual(i["excluded"][0]["name"],"GrayMoon.Engineer")
         self.assertIn("gm-native-aot",e.draft(i)["optionalSkills"])
         self.assertEqual(i["graphReadiness"],"unverified")
     def test_independent_graymoon_repositories_without_submodules(self):
         def git(root,*args):
             return subprocess.run(["git","-C",str(root),*args],check=True,capture_output=True,text=True).stdout.strip()
         git(self.root,"init","-q")
-        (self.root/".gitignore").write_text("/Product/\n/FeatureCheckout/\n/EngineeringReference/\n/Unmanaged/\n/GrayMoon.Engineering/\n",encoding="utf-8")
+        (self.root/".gitignore").write_text("/Product/\n/FeatureCheckout/\n/EngineeringReference/\n/Unmanaged/\n/GrayMoon.Engineer/\n",encoding="utf-8")
         git(self.root,"add",".gitignore","graymoon.json")
         git(self.root,"-c","user.name=Fixture","-c","user.email=fixture@example.invalid","commit","-qm","workspace")
         product=self.root/"Product"
@@ -217,7 +217,7 @@ class FoundationTests(unittest.TestCase):
         (product/"GEMINI.md").write_text("# Gemini\n\n## Shared\nUse graph first.\n\n## Local\nBuild own solution.\n",encoding="utf-8")
         rules=self.root/".cursor/rules";rules.mkdir(parents=True)
         (rules/"local.mdc").write_text("## Shared\nUse graph first.\n",encoding="utf-8")
-        (self.root/"GrayMoon.Engineering"/"AGENTS.md").write_text("Must not be included",encoding="utf-8")
+        (self.root/"GrayMoon.Engineer"/"AGENTS.md").write_text("Must not be included",encoding="utf-8")
         audit=e.inventory(self.root)["instructionAudit"]
         self.assertEqual(len(audit["files"]),5)
         self.assertTrue(any(x["heading"]=="shared" and len(x["locations"])==5 for x in audit["exactRepeatedSections"]))

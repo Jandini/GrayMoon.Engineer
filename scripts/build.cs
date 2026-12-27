@@ -18,7 +18,7 @@ using System.Text.RegularExpressions;
 string[] folders = ["base", "bootstrap", "catalogue", "dist", "docs", "plugins", "providers", "schemas", "scripts/examples", "templates"];
 // Not loaded, and not rendered either: an index in one of them would make --write delete what is there.
 string[] otherFolders = [".git", ".github", "evaluations", "scripts", "tests", "tools"];
-string[] rootFiles = ["foundation.json", "BOOTSTRAP.md", "REFRESH.md", "UPDATE.md", "REPLACE.md", "NOTICE.md", ".gitmodules"];
+string[] rootFiles = ["foundation.json", "README.md", "BOOTSTRAP.md", "REFRESH.md", "UPDATE.md", "REPLACE.md", "NOTICE.md", ".gitmodules"];
 
 // Kept for tools/engineering.py until it is retired; not delivered and not checked.
 string[] referenceOnly =
@@ -369,6 +369,12 @@ void Check(Dictionary<string, byte[]> source, List<string> problems)
     Require(!source.ContainsKey(".gitmodules"), "the foundation must not have Git submodules: .gitmodules");
     Require(!Utf8(source, GitIndex).Split('\n').Any(l => l.StartsWith("160000 ", StringComparison.Ordinal)), "the foundation must not have Git submodules: a gitlink in the index");
 
+    // The repository has the name of the foundation. GitHub forwards a former address, so a leftover would work until somebody takes the old name.
+    var repository = Text(foundation, "name");
+    foreach (var file in (string[])["README.md", "BOOTSTRAP.md", "UPDATE.md", "REPLACE.md"])
+        foreach (Match named in Regex.Matches(Utf8(source, file), @"(?m)(?:github\.com/Jandini/(?<name>[A-Za-z.]+)\.git\b|^F=(?<name>\S+)|^Execute (?<name>[^/\s]+)/)"))
+            Require(named.Groups["name"].Value == repository, $"{file}: names the repository {named.Groups["name"].Value}, but foundation.json has {repository}");
+
     // The procedures carry the same shell helpers; a difference would be a fix that reached only one of them.
     void Same(string helpers, params string[] files)
     {
@@ -683,10 +689,11 @@ void RenderPlugin(PluginClient client, Dictionary<string, byte[]> source, Sorted
     }
 
     var author = $"{{ \"name\": {Quote(Text(Member(foundation, "author"), "name"))} }}";
+    var repository = Text(foundation, "name");
     const string description = "Specification-driven, multi-repository engineering for GrayMoon workspaces: skills, roles and workflows.";
     output.Add(client.Tree + client.Manifest, Encoding.UTF8.GetBytes($"{{\n  \"name\": \"{PluginName}\",\n  \"version\": {Quote(version)},\n  \"description\": {Quote(description)},\n"
-        + $"  \"author\": {author},\n  \"repository\": \"https://github.com/Jandini/GrayMoon.Engineering\"\n}}\n"));
-    output.Add(client.Index, Encoding.UTF8.GetBytes($"{{\n  \"name\": \"{marketplace}\",\n  \"description\": \"GrayMoon.Engineering {version}\",\n  \"owner\": {author},\n  \"plugins\": [\n"
+        + $"  \"author\": {author},\n  \"repository\": {Quote("https://github.com/Jandini/" + repository)}\n}}\n"));
+    output.Add(client.Index, Encoding.UTF8.GetBytes($"{{\n  \"name\": \"{marketplace}\",\n  \"description\": {Quote($"{repository} {version}")},\n  \"owner\": {author},\n  \"plugins\": [\n"
         + $"    {{ \"name\": \"{PluginName}\", \"source\": \"./{client.Tree.TrimEnd('/')}\", \"description\": {Quote(description)} }}\n  ]\n}}\n"));
 }
 

@@ -512,6 +512,30 @@
     "expect": "base/skills/gm-tdd/SKILL.md is not valid UTF-8"
   },
   {
+    "name": "the README installs from the former address",
+    "file": "README.md",
+    "change": "replace",
+    "old": "claude plugin marketplace add \"https://github.com/Jandini/GrayMoon.Engineer.git",
+    "text": "claude plugin marketplace add \"https://github.com/Jandini/GrayMoon.Engineering.git",
+    "expect": "README.md: names the repository GrayMoon.Engineering, but foundation.json has GrayMoon.Engineer"
+  },
+  {
+    "name": "a prompt of the README names the former checkout",
+    "file": "README.md",
+    "change": "replace",
+    "old": "Execute GrayMoon.Engineer/UPDATE.md",
+    "text": "Execute GrayMoon.Engineering/UPDATE.md",
+    "expect": "README.md: names the repository GrayMoon.Engineering, but foundation.json has GrayMoon.Engineer"
+  },
+  {
+    "name": "a procedure names the former checkout",
+    "file": "BOOTSTRAP.md",
+    "change": "replace",
+    "old": "F=GrayMoon.Engineer\n",
+    "text": "F=GrayMoon.Engineering\n",
+    "expect": "BOOTSTRAP.md: names the repository GrayMoon.Engineering, but foundation.json has GrayMoon.Engineer"
+  },
+  {
     "name": "the write helpers differ",
     "file": "UPDATE.md",
     "change": "replace",
