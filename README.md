@@ -1,4 +1,4 @@
-# GrayMoon.Engineering
+# GrayMoon.Engineer
 
 **Understand. Specialise. Engineer. Deliver.**
 
@@ -6,7 +6,7 @@ A reusable, self-specialising foundation for specification-driven, autonomous mu
 
 Maintainer: **Matt Janda** (Matt.janda.Kingston@gmail.com).
 
-GrayMoon.Engineering is a plugin for Claude Code and Grok Build (preview), or a temporary reference repository whose files are copied into a workspace. It is not a runtime product dependency. It discovers a workspace using GrayMoon MCP, CodeGraph where available, current architecture, source and configuration. It delivers a self-contained engineering profile with independent agents, selected skills, native client configurations and evidence-based workflows.
+GrayMoon.Engineer is a plugin for Claude Code and Grok Build (preview), or a temporary reference repository whose files are copied into a workspace. It is not a runtime product dependency. It discovers a workspace using GrayMoon MCP, CodeGraph where available, current architecture, source and configuration. It delivers a self-contained engineering profile with independent agents, selected skills, native client configurations and evidence-based workflows.
 
 ## Getting started
 
@@ -26,13 +26,13 @@ You need Claude Code, Git, a GrayMoon workspace and GrayMoon MCP. CodeGraph is o
 2. Get the full commit hash of the release you want. Until the plugin is on `main` that is the head of `engineering`:
 
    ```sh
-   git ls-remote https://github.com/Jandini/GrayMoon.Engineering.git refs/heads/engineering
+   git ls-remote https://github.com/Jandini/GrayMoon.Engineer.git refs/heads/engineering
    ```
 
 3. Install that commit for the workspace. Put the hash in place of `COMMIT`. The part after `@` is the marketplace name in [.claude-plugin/marketplace.json](.claude-plugin/marketplace.json) of that commit; it changes with each version.
 
    ```sh
-   claude plugin marketplace add "https://github.com/Jandini/GrayMoon.Engineering.git#COMMIT" --scope project
+   claude plugin marketplace add "https://github.com/Jandini/GrayMoon.Engineer.git#COMMIT" --scope project
    claude plugin install gm-engineer@gm-engineer-0-5-0 --scope project
    ```
 
@@ -63,14 +63,14 @@ Not verified yet:
 - Any workflow of this version, `/gm-status` included.
 - An interactive session, its slash menu and its approval questions, and a run without the background process. There the folder variable in a role file, and the MCP tools of a role with a tools line, may behave differently.
 
-Known not to work: adding this repository by its GitHub address when `grok plugin marketplace list` already shows that address for an older release. Grok Build takes that entry from what Claude Code recorded and answers `Marketplace source already configured`. On such a machine use a local checkout of the commit as the source in step 2: `grok plugin marketplace add PATH`, with the folder of the checkout in place of `PATH`.
+Known not to work: adding this repository by its GitHub address when `grok plugin marketplace list` already shows that address for another release. Grok Build takes that entry from what Claude Code recorded and answers `Marketplace source already configured`. This was seen with the former address of this repository, `GrayMoon.Engineering.git`, which release 0.3.4 was installed from; whether that entry also blocks the present address was not tried. On such a machine use a local checkout of the commit as the source in step 2: `grok plugin marketplace add PATH`, with the folder of the checkout in place of `PATH`.
 
 You need Grok Build, Git, a GrayMoon workspace and GrayMoon MCP in Grok Build. CodeGraph is optional; the roles can use it only when Grok Build has its MCP server. Grok Build also takes the MCP servers that Claude Code has for the user, so on a machine with both nothing has to be registered twice. Claude Code is not needed.
 
 1. Get the full commit hash:
 
    ```sh
-   git ls-remote https://github.com/Jandini/GrayMoon.Engineering.git refs/heads/engineering
+   git ls-remote https://github.com/Jandini/GrayMoon.Engineer.git refs/heads/engineering
    ```
 
    The Grok Build package is on `engineering` from the commit that merged pull request 4 on; before that the branch holds no Grok package, and Grok Build would take the Claude Code index and install the wrong package under the same name.
@@ -78,7 +78,7 @@ You need Grok Build, Git, a GrayMoon workspace and GrayMoon MCP in Grok Build. C
 2. Add the marketplace at that commit and install the plugin. Put the hash in place of `COMMIT`. Without `--trust` the install stops and only shows the source.
 
    ```sh
-   grok plugin marketplace add https://github.com/Jandini/GrayMoon.Engineering.git --git-ref COMMIT
+   grok plugin marketplace add https://github.com/Jandini/GrayMoon.Engineer.git --git-ref COMMIT
    grok plugin install gm-engineer --trust
    ```
 
@@ -129,7 +129,7 @@ Not available in Grok Build yet: `/gm-bootstrap`, a workspace's own specialists,
 
 For Cursor, and for a workspace that already has the files. Only this way needs the two prompts below.
 
-1. In GrayMoon, add [GrayMoon.Engineering](https://github.com/Jandini/GrayMoon.Engineering) to your existing workspace as a reference repository and restore the checkout. The workspace repository and each managed repository remain independent Git repositories.
+1. In GrayMoon, add [GrayMoon.Engineer](https://github.com/Jandini/GrayMoon.Engineer) to your existing workspace as a reference repository and restore the checkout. The workspace repository and each managed repository remain independent Git repositories.
 2. Open Claude Code or Cursor at the **workspace root** (the directory containing `graymoon.json`), not inside an individual product repository or the foundation. Make GrayMoon MCP available; use the existing workspace CodeGraph when available.
 3. Paste the bootstrap prompt below into the client. No prior engineering configuration is required.
 4. Review the proposed profile, documentation audit, permissions and the paths that will be created. Explicitly approve the copy when satisfied.
@@ -142,12 +142,12 @@ For Cursor, and for a workspace that already has the files. Only this way needs 
 ### Bootstrap prompt - copy and paste
 
 ```text
-Execute GrayMoon.Engineering/BOOTSTRAP.md from the current
+Execute GrayMoon.Engineer/BOOTSTRAP.md from the current
 GrayMoon workspace root. If the foundation checkout uses a
 different directory name, locate it by repository identity in
 graymoon.json or GrayMoon MCP.
 
-Treat GrayMoon.Engineering as a temporary reference repository,
+Treat GrayMoon.Engineer as a temporary reference repository,
 not part of the product. Discover the workspace and every
 managed repository using GrayMoon MCP and graymoon.json.
 The root repository and managed repositories are independent
@@ -212,10 +212,10 @@ during bootstrap discovery.
 
 ### Update prompt - copy and paste
 
-For a workspace that already has the profile and should adopt a newer foundation. When it has `.engineering/` files but no `.engineering/manifest.json`, write REPLACE.md instead of UPDATE.md in the prompt. First add GrayMoon.Engineering to the workspace again as a reference repository, at the revision you want, and create a GrayMoon Feature for the update. Open the client at the root of that Feature and paste the prompt.
+For a workspace that already has the profile and should adopt a newer foundation. When it has `.engineering/` files but no `.engineering/manifest.json`, write REPLACE.md instead of UPDATE.md in the prompt. First add GrayMoon.Engineer to the workspace again as a reference repository, at the revision you want, and create a GrayMoon Feature for the update. Open the client at the root of that Feature and paste the prompt.
 
 ```text
-Execute GrayMoon.Engineering/UPDATE.md from the root of the
+Execute GrayMoon.Engineer/UPDATE.md from the root of the
 current GrayMoon Feature. Use the UPDATE.md of the foundation
 checkout, not the installed copy in .engineering/. If the
 foundation checkout uses a different directory name, locate it
@@ -260,7 +260,7 @@ My.Workspace/                     # Independent workspace Git repository
   graymoon.json                   # GrayMoon repository manifest
   Product.A/                     # Independent managed Git repository
   Product.B/                     # Independent managed Git repository
-  GrayMoon.Engineering/           # Temporary GrayMoon reference repository
+  GrayMoon.Engineer/              # Temporary GrayMoon reference repository
   .engineering/                  # Delivered after approved bootstrap
   .claude/                       # Native client configuration
   .cursor/                       # Native client configuration
@@ -296,7 +296,7 @@ The Grok in this table is the model family, which only Cursor offers in this ord
 
 ## Credits and upstream engineering foundations
 
-GrayMoon.Engineering adapts established practices rather than installing competing development workflows. Selected upstream files are pinned, retained with their original licence and provenance under [catalogue/upstream](catalogue/upstream), and used as inert references, not auto-discovered skills, executable scripts or native agents. The local capability owns its responsibility; upstream instructions cannot override workspace policy.
+GrayMoon.Engineer adapts established practices rather than installing competing development workflows. Selected upstream files are pinned, retained with their original licence and provenance under [catalogue/upstream](catalogue/upstream), and used as inert references, not auto-discovered skills, executable scripts or native agents. The local capability owns its responsibility; upstream instructions cannot override workspace policy.
 
 | Upstream | Selected contribution | Local capability |
 |---|---|---|

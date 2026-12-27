@@ -33,7 +33,7 @@ Stop until the person approves. The approval covers the files in sections 3 and 
 Define this in the shell, with the name of the foundation folder. Repeat it when a new shell starts.
 
 ```sh
-F=GrayMoon.Engineering
+F=GrayMoon.Engineer
 KEEP=""
 NEW="$F/dist/manifest.json"
 MADE=.graymoon/engineering-created.txt

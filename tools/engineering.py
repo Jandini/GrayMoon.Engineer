@@ -244,7 +244,8 @@ def inventory(workspace):
         require(name.casefold() not in names, "duplicate repository name")
         names.add(name.casefold())
         url = str(row.get("repositoryUrl","")).rstrip("/").lower()
-        if name.casefold() == "graymoon.engineering" or url.endswith("/graymoon.engineering.git") or url.endswith("/graymoon.engineering"):
+        # The repository was called GrayMoon.Engineering; a graymoon.json from before the rename still has that name or address.
+        if any(name.casefold() == n or url.endswith((f"/{n}.git", f"/{n}")) for n in ("graymoon.engineer", "graymoon.engineering")):
             result["excluded"].append({"name":name,"reason":"engineering foundation"})
             continue
         root = safe(workspace,name)

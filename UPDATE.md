@@ -7,7 +7,7 @@ A workspace that has `.engineering/` files but no `.engineering/manifest.json` h
 Set the foundation folder, put the paths of `agentOverrides` from .engineering/profile.json in KEEP, separated by spaces, and define the helpers. Repeat this block when a new shell starts.
 
 ```sh
-F=GrayMoon.Engineering
+F=GrayMoon.Engineer
 KEEP=""
 NEW="$F/dist/manifest.json"
 OLD=.engineering/manifest.json

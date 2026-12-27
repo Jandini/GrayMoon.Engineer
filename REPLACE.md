@@ -13,7 +13,7 @@ Three kinds of files are told apart:
 Set the values, with the paths separated by spaces, and define the helpers. Repeat this block when a new shell starts.
 
 ```sh
-F=GrayMoon.Engineering
+F=GrayMoon.Engineer
 RECORD=.engineering/foundation.lock.json
 OWN=""
 ACCEPT=""

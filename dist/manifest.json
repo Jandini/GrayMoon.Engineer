@@ -1,6 +1,6 @@
 {
   "manifestVersion": 1,
-  "foundation": { "name": "GrayMoon.Engineering", "version": "0.5.0" },
+  "foundation": { "name": "GrayMoon.Engineer", "version": "0.5.0" },
   "count": 228,
   "files": {
     ".claude/.gitattributes": "68144e70c1dd5fe8e25e0e5018aa9a2d92f003e1",
@@ -127,9 +127,9 @@
     ".engineering/.gitattributes": "8023cfc8939d81abfbd94a0625be7e0efb84dfee",
     ".engineering/.gitignore": "198748e37ba022e46a19220d60c3a76af869d5cf",
     ".engineering/INSTRUCTIONS.md": "fa933084ec8ae55571cf69bdee0a8b16316048bd",
-    ".engineering/NOTICE.md": "4ad19515041d04e273f41691981be3e5ec863127",
+    ".engineering/NOTICE.md": "871d0c9609dd09679580fa5b73e13e1791f358e9",
     ".engineering/REFRESH.md": "e8804192fa9d9087b850a554996a45f5a09b000c",
-    ".engineering/UPDATE.md": "ecd626a44075eb40a23b88be1b47c5911d1f7aaa",
+    ".engineering/UPDATE.md": "da50d8e0e275109a20ace4221eaa49db199fe114",
     ".engineering/agents/architect.json": "455dba7796f202e65128d8445342706642fa675a",
     ".engineering/agents/context-manager.json": "26095c765eb1cb5418ab92a985190ab50f21818d",
     ".engineering/agents/delivery-reviewer.json": "450b64fccf15aecd1a0cfdebfe772b9d50eb5804",
@@ -193,7 +193,7 @@
     ".engineering/docs/skill-catalogue.md": "34311c79a3570f42f6db3e88c1a6a2a8507f3d58",
     ".engineering/docs/work-items.md": "6ae58909438f2abb4334260a3e22ba303746d3c1",
     ".engineering/docs/workspace-assessment.md": "60f51f7867b2d98fba812467c8df6b51c21b24c4",
-    ".engineering/foundation.json": "d8bb07cd773d65e02aee3c51eadd0a3439f70955",
+    ".engineering/foundation.json": "ea58c14bd1dcf4c6d6a73fe15c99919f6dcd36d6",
     ".engineering/models.json": "59a9b14b76f60d1c0e353eb705d2e41eb2135660",
     ".engineering/policies/policies.json": "8ba8f1564a3a814f24d77496620d5a396d8506c8",
     ".engineering/providers/README.md": "418172ee5adcd385be6ce7d524736b6f3aaecc43",
