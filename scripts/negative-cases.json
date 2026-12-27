@@ -515,17 +515,17 @@
     "name": "the README installs from the former address",
     "file": "README.md",
     "change": "replace",
-    "old": "claude plugin marketplace add \"https://github.com/Jandini/GrayMoon.Engineer.git",
-    "text": "claude plugin marketplace add \"https://github.com/Jandini/GrayMoon.Engineering.git",
+    "old": "claude plugin marketplace add Jandini/GrayMoon.Engineer@0.5.0",
+    "text": "claude plugin marketplace add Jandini/GrayMoon.Engineering@0.5.0",
     "expect": "README.md: names the repository GrayMoon.Engineering, but foundation.json has GrayMoon.Engineer"
   },
   {
-    "name": "a prompt of the README names the former checkout",
-    "file": "README.md",
+    "name": "a prompt names the former checkout",
+    "file": "docs/install/copied-files.md",
     "change": "replace",
     "old": "Execute GrayMoon.Engineer/UPDATE.md",
     "text": "Execute GrayMoon.Engineering/UPDATE.md",
-    "expect": "README.md: names the repository GrayMoon.Engineering, but foundation.json has GrayMoon.Engineer"
+    "expect": "docs/install/copied-files.md: names the repository GrayMoon.Engineering, but foundation.json has GrayMoon.Engineer"
   },
   {
     "name": "a procedure names the former checkout",
@@ -539,9 +539,41 @@
     "name": "the README installs from a marketplace with another name",
     "file": "README.md",
     "change": "replace",
-    "old": "gm-engineer@graymoon-engineer",
-    "text": "gm-engineer@gm-engineer-0-5-0",
+    "old": "plugin install gm-engineer@graymoon-engineer --scope project\n```\n\nThis installs",
+    "text": "plugin install gm-engineer@gm-engineer-0-5-0 --scope project\n```\n\nThis installs",
     "expect": "README.md: installs from the marketplace gm-engineer-0-5-0, but its name is graymoon-engineer"
+  },
+  {
+    "name": "the README installs another version",
+    "file": "README.md",
+    "change": "replace",
+    "old": "marketplace add Jandini/GrayMoon.Engineer@0.5.0",
+    "text": "marketplace add Jandini/GrayMoon.Engineer@0.4.0",
+    "expect": "README.md: installs version 0.4.0, but foundation.json has 0.5.0"
+  },
+  {
+    "name": "the Grok Build guide installs another version",
+    "file": "docs/install/grok-build.md",
+    "change": "replace",
+    "old": "--git-ref 0.5.0",
+    "text": "--git-ref 0.4.0",
+    "expect": "docs/install/grok-build.md: installs version 0.4.0, but foundation.json has 0.5.0"
+  },
+  {
+    "name": "the README does not list the release",
+    "file": "README.md",
+    "change": "replace",
+    "old": "| 0.5.0 | First",
+    "text": "| 0.4.0 | First",
+    "expect": "README.md: the releases start with 0.4.0, but foundation.json has 0.5.0"
+  },
+  {
+    "name": "the README has no releases",
+    "file": "README.md",
+    "change": "replace",
+    "old": "## Releases\n",
+    "text": "## History\n",
+    "expect": "README.md: the releases start with no version, but foundation.json has 0.5.0"
   },
   {
     "name": "the write helpers differ",

@@ -371,12 +371,22 @@ void Check(Dictionary<string, byte[]> source, List<string> problems)
 
     // The repository has the name of the foundation. GitHub forwards a former address, so a leftover would work until somebody takes the old name.
     var repository = Text(foundation, "name");
-    foreach (var file in (string[])["README.md", "BOOTSTRAP.md", "UPDATE.md", "REPLACE.md"])
-        foreach (Match named in Regex.Matches(Utf8(source, file), @"(?m)(?:github\.com/Jandini/(?<name>[A-Za-z.]+)\.git\b|^F=(?<name>\S+)|^Execute (?<name>[^/\s]+)/)"))
+    string[] installs = ["README.md", .. source.Keys.Where(k => k.StartsWith("docs/install/", StringComparison.Ordinal)).Order(StringComparer.Ordinal)];
+    foreach (var file in (string[])[.. installs, "BOOTSTRAP.md", "UPDATE.md", "REPLACE.md"])
+        foreach (Match named in Regex.Matches(Utf8(source, file), @"(?m)(?:Jandini/(?<name>[A-Za-z.]+)(?:\.git\b|@)|^F=(?<name>\S+)|^Execute (?<name>[^/\s]+)/)"))
             Require(named.Groups["name"].Value == repository, $"{file}: names the repository {named.Groups["name"].Value}, but foundation.json has {repository}");
 
-    foreach (Match named in Regex.Matches(Utf8(source, "README.md"), $@"\b{PluginName}@(?<name>[a-z0-9-]+)"))
-        Require(named.Groups["name"].Value == Marketplace(foundation), $"README.md: installs from the marketplace {named.Groups["name"].Value}, but its name is {Marketplace(foundation)}");
+    // The list is written before the tag: its first row is the release the sources are.
+    var released = Regex.Match(Utf8(source, "README.md"), @"^## Releases\n(?:(?!## )[^\n]*\n)*?\|[-|]+\|\n\| (?<version>[^ |]+) \| [^|\n]*\S[^|\n]* \|\n", RegexOptions.Multiline).Groups["version"].Value;
+    Require(released == Text(foundation, "version"), $"README.md: the releases start with {(released.Length > 0 ? released : "no version")}, but foundation.json has {Text(foundation, "version")}");
+    // The commands are copied as they are, so they must name this release.
+    foreach (var file in installs)
+    {
+        foreach (Match named in Regex.Matches(Utf8(source, file), $@"\b{PluginName}@(?<name>[a-z0-9-]+)"))
+            Require(named.Groups["name"].Value == Marketplace(foundation), $"{file}: installs from the marketplace {named.Groups["name"].Value}, but its name is {Marketplace(foundation)}");
+        foreach (Match named in Regex.Matches(Utf8(source, file), @"marketplace add \S+(?:@| --git-ref )(?<version>[0-9A-Za-z.-]+)"))
+            Require(named.Groups["version"].Value == Text(foundation, "version"), $"{file}: installs version {named.Groups["version"].Value}, but foundation.json has {Text(foundation, "version")}");
+    }
 
     // The procedures carry the same shell helpers; a difference would be a fix that reached only one of them.
     void Same(string helpers, params string[] files)
