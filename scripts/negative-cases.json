@@ -536,6 +536,14 @@
     "expect": "BOOTSTRAP.md: names the repository GrayMoon.Engineering, but foundation.json has GrayMoon.Engineer"
   },
   {
+    "name": "the README installs from a marketplace with another name",
+    "file": "README.md",
+    "change": "replace",
+    "old": "gm-engineer@graymoon-engineer",
+    "text": "gm-engineer@gm-engineer-0-5-0",
+    "expect": "README.md: installs from the marketplace gm-engineer-0-5-0, but its name is graymoon-engineer"
+  },
+  {
     "name": "the write helpers differ",
     "file": "UPDATE.md",
     "change": "replace",

@@ -42,7 +42,7 @@ string[] referenceOnly =
 ];
 // The only places a delivered file may go. The shell helpers in the procedures accept the same three.
 string[] trees = [".claude/", ".cursor/", ".engineering/"];
-// The plugin, the same name in every harness. Claude Code has one source per marketplace name on a machine, so each release has its own name there: a workspace pins it to a commit, and a Feature keeps its release.
+// The plugin, the same name in every harness. The marketplace has the name of the repository and stays the same in every release. Claude Code has one source per marketplace name on a machine, so a machine has one release; a workspace pins it to a tag or commit, and the version check of the workflows stops a Feature on another one.
 const string PluginName = "gm-engineer";
 const string PluginSource = "providers/plugin/";
 // Delivered to a workspace and not part of the plugin: they are about copied files or another client.
@@ -375,6 +375,9 @@ void Check(Dictionary<string, byte[]> source, List<string> problems)
         foreach (Match named in Regex.Matches(Utf8(source, file), @"(?m)(?:github\.com/Jandini/(?<name>[A-Za-z.]+)\.git\b|^F=(?<name>\S+)|^Execute (?<name>[^/\s]+)/)"))
             Require(named.Groups["name"].Value == repository, $"{file}: names the repository {named.Groups["name"].Value}, but foundation.json has {repository}");
 
+    foreach (Match named in Regex.Matches(Utf8(source, "README.md"), $@"\b{PluginName}@(?<name>[a-z0-9-]+)"))
+        Require(named.Groups["name"].Value == Marketplace(foundation), $"README.md: installs from the marketplace {named.Groups["name"].Value}, but its name is {Marketplace(foundation)}");
+
     // The procedures carry the same shell helpers; a difference would be a fix that reached only one of them.
     void Same(string helpers, params string[] files)
     {
@@ -628,7 +631,7 @@ void RenderPlugin(PluginClient client, Dictionary<string, byte[]> source, Sorted
 {
     var foundation = Json(source, "foundation.json");
     var version = Text(foundation, "version");
-    var marketplace = $"{PluginName}-{version.Replace('.', '-')}";
+    var marketplace = Marketplace(foundation);
     // Text that is only right for copied files. Each change has to find its text exactly once, so a changed source cannot leave a wrong one behind.
     var changed = new Dictionary<string, byte[]>(source);
     // First what every package changes, then what is only right in this harness, which finds the text as the first one left it.
@@ -696,6 +699,9 @@ void RenderPlugin(PluginClient client, Dictionary<string, byte[]> source, Sorted
     output.Add(client.Index, Encoding.UTF8.GetBytes($"{{\n  \"name\": \"{marketplace}\",\n  \"description\": {Quote($"{repository} {version}")},\n  \"owner\": {author},\n  \"plugins\": [\n"
         + $"    {{ \"name\": \"{PluginName}\", \"source\": \"./{client.Tree.TrimEnd('/')}\", \"description\": {Quote(description)} }}\n  ]\n}}\n"));
 }
+
+// GrayMoon.Engineer is graymoon-engineer, the way GrayMoon.Skills is graymoon-skills.
+string Marketplace(JsonNode foundation) => Text(foundation, "name").ToLowerInvariant().Replace('.', '-');
 
 // The skills a person starts: the workflows and the bootstrap. Every other skill is a capability skill.
 HashSet<string> Entrypoints(JsonNode foundation) => [.. Strings(foundation, "workflows").Append("bootstrap").Select(id => $"skills/gm-{id}/SKILL.md")];
