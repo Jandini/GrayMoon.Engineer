@@ -29,14 +29,14 @@ You need Claude Code, Git, a GrayMoon workspace and GrayMoon MCP. CodeGraph is o
    git ls-remote https://github.com/Jandini/GrayMoon.Engineer.git refs/heads/engineering
    ```
 
-3. Install that commit for the workspace. Put the hash in place of `COMMIT`. The part after `@` is the marketplace name in [.claude-plugin/marketplace.json](.claude-plugin/marketplace.json) of that commit; it changes with each version.
+3. Install that commit for the workspace. Put the hash in place of `COMMIT`. The part after `@` is the marketplace name in [.claude-plugin/marketplace.json](.claude-plugin/marketplace.json): the name of this repository. It is the same in every release.
 
    ```sh
    claude plugin marketplace add "https://github.com/Jandini/GrayMoon.Engineer.git#COMMIT" --scope project
-   claude plugin install gm-engineer@gm-engineer-0-5-0 --scope project
+   claude plugin install gm-engineer@graymoon-engineer --scope project
    ```
 
-   This writes the pin to `.claude/settings.json` of the workspace. Use a tag or the full hash, not a branch, so that every Feature keeps the release it was approved with.
+   This writes the pin to `.claude/settings.json` of the workspace. Use a tag or the full hash, not a branch, so that everybody gets the release that was approved. Claude Code keeps one release of the plugin per machine: installing another one replaces it for every workspace, and a workflow stops in a Feature whose profile names a different version.
 
 4. Start `claude` in the same folder, trust it when asked, and run `/gm-bootstrap`. It discovers the workspace and proposes a profile, an assessment, specialists, models and one read permission. It writes nothing before you approve.
 5. Review and commit the Feature. Everybody else who works in the workspace runs step 3 once, with the same hash.
