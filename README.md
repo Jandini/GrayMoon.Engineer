@@ -17,9 +17,11 @@ The plugin is called `gm-engineer`. It is a preview.
 **1. Install the plugin.** In a terminal, in the folder of your workspace that has `graymoon.json`:
 
 ```bash
-claude plugin marketplace add Jandini/GrayMoon.Engineer@0.5.0 --scope project
+claude plugin marketplace add Jandini/GrayMoon.Engineer --scope project
 claude plugin install gm-engineer@graymoon-engineer --scope project
 ```
+
+This installs the latest release.
 
 **2. Set up the workspace.** Start `claude` in the same folder, trust the folder when asked, and run:
 
@@ -31,12 +33,18 @@ It looks at your repositories and proposes the setup. It writes nothing before y
 
 **3. Check it.** Run `/gm-status`.
 
-**Working in a team?** The setup is in the workspace repository. Everybody else only does step 1.
+**Joining a workspace that is already set up?** Only do step 1, with the version that workspace uses. It is `foundation.version` in `.engineering/profile.json`:
+
+```bash
+claude plugin marketplace add Jandini/GrayMoon.Engineer@0.5.0 --scope project
+claude plugin install gm-engineer@graymoon-engineer --scope project
+```
 
 | Good to know | |
 |---|---|
 | Why `--scope project` | The plugin is on in this workspace only. The files of the plugin stay in your user folder; the workspace gets a few lines in `.claude/settings.json` |
-| Why `@0.5.0` | Everybody works with the version the workspace was set up for. When yours differs, the commands stop and say so |
+| Latest or fixed | Without `@` you get the latest release, the state of `main`. With `@0.5.0` you get that release. The [releases](#releases) are listed below |
+| Workspace and version | A workspace is set up for one version. When yours differs, the commands stop and say so |
 | More than one workspace | Claude Code keeps one version of the plugin per computer, so use the same one in all of them |
 | Update | There is no written procedure yet |
 | Remove | `claude plugin uninstall gm-engineer@graymoon-engineer --scope project` |
@@ -68,9 +76,15 @@ For the workspace itself: `/gm-assess`, `/gm-refresh`, `/gm-models` and `/gm-eva
 
 A workspace that already has `.engineering/manifest.json` uses the copied files too: `/gm-bootstrap` stops there, and a move to the plugin is not described yet.
 
+## Releases
+
+| Version | What is new |
+|---|---|
+| 0.5.0 | First release of the plugin `gm-engineer`, for Claude Code, and for testing in Grok Build. Agents commit in Features by themselves where GrayMoon allows it |
+
 ## What was tested
 
-The two install commands were run in Claude Code 2.1.358 on 2026-12-28, with a commit in place of `0.5.0`, because the tag did not exist yet. They work as written once it does. Not tested yet: `/gm-bootstrap` from start to end, and the other commands in version 0.5.0.
+The two install commands were run in Claude Code 2.1.358 on 2026-12-28, from a branch and from a commit, because `main` and the tag did not have the plugin yet. Not tested yet: `/gm-bootstrap` from start to end, and the other commands in version 0.5.0.
 
 ## More
 

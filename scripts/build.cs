@@ -376,6 +376,9 @@ void Check(Dictionary<string, byte[]> source, List<string> problems)
         foreach (Match named in Regex.Matches(Utf8(source, file), @"(?m)(?:Jandini/(?<name>[A-Za-z.]+)(?:\.git\b|@)|^F=(?<name>\S+)|^Execute (?<name>[^/\s]+)/)"))
             Require(named.Groups["name"].Value == repository, $"{file}: names the repository {named.Groups["name"].Value}, but foundation.json has {repository}");
 
+    // The list is written before the tag: its first row is the release the sources are.
+    var released = Regex.Match(Utf8(source, "README.md"), @"^## Releases\n(?:(?!## )[^\n]*\n)*?\|[-|]+\|\n\| (?<version>[^ |]+) \| [^|\n]*\S[^|\n]* \|\n", RegexOptions.Multiline).Groups["version"].Value;
+    Require(released == Text(foundation, "version"), $"README.md: the releases start with {(released.Length > 0 ? released : "no version")}, but foundation.json has {Text(foundation, "version")}");
     // The commands are copied as they are, so they must name this release.
     foreach (var file in installs)
     {

@@ -20,7 +20,7 @@ Copy `<foundation>/templates/profile.json` and `<foundation>/templates/workspace
 
 `.claude/settings.json` must have these three entries and keep everything else it has. Installing the plugin at project scope writes the first two:
 
-- `extraKnownMarketplaces`: the marketplace `{{marketplace}}`, with `ref` set to a tag or a full commit hash, not a branch;
+- `extraKnownMarketplaces`: the marketplace `{{marketplace}}`, with `ref` set to a tag or a full commit hash, not a branch. The install command for the latest release writes no `ref`: add the tag of the installed version, which is `version` in `<foundation>/foundation.json`, after `git ls-remote --tags` showed that it exists. When it does not, stop and ask the person for the commit;
 - `enabledPlugins`: the plugin of that marketplace;
 - `permissions.allow`: `Read(~/.claude/plugins/cache/{{marketplace}}/**)`. The roles read the documents of the plugin, and without the rule each read asks and an unattended run is refused. It allows reading this plugin only, in every release.
 
