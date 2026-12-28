@@ -289,7 +289,7 @@ void Check(Dictionary<string, byte[]> source, List<string> problems)
         // Commit before the gates, scope-hashes before anyone reviews, the merge last.
         string[] order = id switch
         {
-            "develop" or "fix" or "refactor" => ["sync-prepare", "approve", "authorize-operations", "implement", "reconcile", "commit", "scope-hashes", "spec-review", "review", "verify",
+            "develop" or "fix" or "refactor" => ["sync-prepare", "draft-review", "approve", "authorize-operations", "implement", "reconcile", "commit", "scope-hashes", "spec-review", "review", "verify",
                 "publish-and-revalidate", "upstream-drift", "ready-for-integration", "integrate", "verify-receipts", "close"],
             "deliver" => ["sync", "drift-review", "scope-hashes", "clean-delivery", "integrate", "verify-receipts", "close"],
             "review" => ["scope-hashes", "spec-review", "technical-review"],
@@ -300,7 +300,10 @@ void Check(Dictionary<string, byte[]> source, List<string> problems)
         };
         var positions = order.Select(s => ids.IndexOf(s)).ToList();
         Require(positions.All(p => p >= 0) && positions.SequenceEqual(positions.Order()), $"workflow {id}: a mandatory step is missing or out of order");
-        var firstReview = steps.FindIndex(s => Text(s, "skill") is "gm-spec-review" or "gm-code-review" or "gm-clean-delivery");
+        // The draft review reads the documents before the approval, when no approved file and no commit exists. It is no gate.
+        var approval = ids.IndexOf("approve");
+        var firstReview = steps.FindIndex(s => Text(s, "skill") is "gm-spec-review" or "gm-code-review" or "gm-clean-delivery"
+            && !(Text(s, "id") == "draft-review" && ids.IndexOf("draft-review") < approval));
         Require(firstReview < 0 || ids.IndexOf("scope-hashes") is >= 0 and var hashed && hashed < firstReview, $"workflow {id}: a review without scope-hashes before it");
     }
 
@@ -491,11 +494,14 @@ string Agent(JsonNode agent, string provider)
             lines.Add("readonly: true");
     }
     lines.AddRange(["---", "", Text(agent, "instructions"), "", "Assigned skills: " + string.Join(", ", Strings(agent, "skills")),
-        .. provider == "grok" ? Strings(agent, "skills").Select(ReadSkill) : [], $"Permission intent: {intent}. {(provider == "grok" ? "Do" : "Enforce through native runtime configuration; do")} not expand your scope.",
+        .. provider == "grok" ? Strings(agent, "skills").Select(ReadSkill) : [], PermissionIntent(intent),
         .. provider == "grok" && id == "research-specialist" ? (string[])[GrokNoWeb] : [],
         "Read .engineering/constitution.md and the current feature context."]);
     return string.Join("\n", lines) + "\n";
 }
+
+// The same for every provider: a role cannot configure its own runtime, so the text does not tell it to.
+string PermissionIntent(string intent) => $"Permission intent: {intent}. Do not expand your scope.";
 
 // Grok Build loads no skill into a role, but fills in the folder of the plugin in its text.
 string ReadSkill(string skill) => $"Read {grokPlugin.Root}/skills/{skill}/SKILL.md and follow it.";
@@ -808,8 +814,8 @@ void CheckGrok(SortedDictionary<string, byte[]> output, List<string> problems)
         // The entrypoints pass no model for inherit, so the file has to say it.
         if (!header.Where(l => l.StartsWith("model:", StringComparison.Ordinal)).SequenceEqual(["model: inherit"]))
             problems.Add($"{path}: needs model: inherit and no other model line");
-        if (lines.Any(l => l.Contains("Enforce through native runtime configuration", StringComparison.Ordinal)))
-            problems.Add($"{path}: says that the harness enforces the permission intent");
+        if (!lines.Where(l => l.StartsWith("Permission intent:", StringComparison.Ordinal)).SequenceEqual([PermissionIntent(intent)]))
+            problems.Add($"{path}: needs the line {PermissionIntent(intent)} and no other permission intent");
         if (id == "research-specialist" && !lines.Contains(GrokNoWeb))
             problems.Add($"{path}: does not say that it has no web tool");
         foreach (var line in header.Where(l => Regex.IsMatch(l, "^(skills|readonly|disallowedTools|permissionMode):")))

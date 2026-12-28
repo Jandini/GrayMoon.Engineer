@@ -11,3 +11,7 @@ user-invocable: false
 Start with repository inventory, graph symbols and authoritative docs. Follow entry points through contracts and boundaries; inspect representative implementations, registrations, effective project metadata and CI. Distinguish code facts, approved policies, conventions, defects and recommendations. Map each domain to one repository or $workspace for cross-repo relationships. Return owner, document path, source references and unresolved discrepancies. Do not copy old proposals as current facts or write architecture changes during discovery; delegate final reconciliation to gm-documentation.
 
 Return the owned output, evidence references, limitations and next action. If scope or authority is missing, report blocked.
+
+## Text and diagrams of a design
+
+When you write text for design.md, obey the language rules and the diagram rules in gm-requirements. Its section Writing Mermaid diagrams has the rules for the Mermaid text.

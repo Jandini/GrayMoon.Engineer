@@ -389,6 +389,30 @@
     "expect": "step approve is decided by a person"
   },
   {
+    "name": "workflow asks for the approval without a draft review",
+    "file": "base/workflows/develop.json",
+    "change": "replace",
+    "old": "\"id\": \"draft-review\"",
+    "text": "\"id\": \"draft-look\"",
+    "expect": "workflow develop: a mandatory step is missing or out of order"
+  },
+  {
+    "name": "a review before scope-hashes that is not the draft review",
+    "file": "base/workflows/fix.json",
+    "change": "replace",
+    "old": "\"id\": \"draft-review\"",
+    "text": "\"id\": \"draft-look\"",
+    "expect": "workflow fix: a review without scope-hashes before it"
+  },
+  {
+    "name": "a draft review without an approval after it",
+    "file": "base/workflows/refactor.json",
+    "change": "replace",
+    "old": "\"id\": \"approve\"",
+    "text": "\"id\": \"approve-later\"",
+    "expect": "workflow refactor: a review without scope-hashes before it"
+  },
+  {
     "name": "workflow has no commit before the gates",
     "file": "base/workflows/develop.json",
     "change": "replace",
@@ -515,8 +539,8 @@
     "name": "the README installs from the former address",
     "file": "README.md",
     "change": "replace",
-    "old": "claude plugin marketplace add Jandini/GrayMoon.Engineer@0.5.0",
-    "text": "claude plugin marketplace add Jandini/GrayMoon.Engineering@0.5.0",
+    "old": "claude plugin marketplace add Jandini/GrayMoon.Engineer@0.6.0",
+    "text": "claude plugin marketplace add Jandini/GrayMoon.Engineering@0.6.0",
     "expect": "README.md: names the repository GrayMoon.Engineering, but foundation.json has GrayMoon.Engineer"
   },
   {
@@ -547,25 +571,25 @@
     "name": "the README installs another version",
     "file": "README.md",
     "change": "replace",
-    "old": "marketplace add Jandini/GrayMoon.Engineer@0.5.0",
+    "old": "marketplace add Jandini/GrayMoon.Engineer@0.6.0",
     "text": "marketplace add Jandini/GrayMoon.Engineer@0.4.0",
-    "expect": "README.md: installs version 0.4.0, but foundation.json has 0.5.0"
+    "expect": "README.md: installs version 0.4.0, but foundation.json has 0.6.0"
   },
   {
     "name": "the Grok Build guide installs another version",
     "file": "docs/install/grok-build.md",
     "change": "replace",
-    "old": "--git-ref 0.5.0",
+    "old": "--git-ref 0.6.0",
     "text": "--git-ref 0.4.0",
-    "expect": "docs/install/grok-build.md: installs version 0.4.0, but foundation.json has 0.5.0"
+    "expect": "docs/install/grok-build.md: installs version 0.4.0, but foundation.json has 0.6.0"
   },
   {
     "name": "the README does not list the release",
     "file": "README.md",
     "change": "replace",
-    "old": "| 0.5.0 | First",
-    "text": "| 0.4.0 | First",
-    "expect": "README.md: the releases start with 0.4.0, but foundation.json has 0.5.0"
+    "old": "| 0.6.0 | The",
+    "text": "| 0.4.0 | The",
+    "expect": "README.md: the releases start with 0.4.0, but foundation.json has 0.6.0"
   },
   {
     "name": "the README has no releases",
@@ -573,7 +597,7 @@
     "change": "replace",
     "old": "## Releases\n",
     "text": "## History\n",
-    "expect": "README.md: the releases start with no version, but foundation.json has 0.5.0"
+    "expect": "README.md: the releases start with no version, but foundation.json has 0.6.0"
   },
   {
     "name": "the write helpers differ",
@@ -1238,7 +1262,7 @@
     "change": "replace-rendered",
     "old": "Permission intent: read-only. Do not",
     "text": "Permission intent: read-only. Enforce through native runtime configuration; do not",
-    "expect": "plugins/grok/agents/gm-explorer.md: says that the harness enforces the permission intent"
+    "expect": "plugins/grok/agents/gm-explorer.md: needs the line Permission intent: read-only. Do not expand your scope. and no other permission intent"
   },
   {
     "name": "the Grok research specialist does not say that it has no web tool",
