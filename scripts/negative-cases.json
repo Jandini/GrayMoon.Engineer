@@ -1238,7 +1238,7 @@
     "change": "replace-rendered",
     "old": "Permission intent: read-only. Do not",
     "text": "Permission intent: read-only. Enforce through native runtime configuration; do not",
-    "expect": "plugins/grok/agents/gm-explorer.md: says that the harness enforces the permission intent"
+    "expect": "plugins/grok/agents/gm-explorer.md: needs the line Permission intent: read-only. Do not expand your scope. and no other permission intent"
   },
   {
     "name": "the Grok research specialist does not say that it has no web tool",

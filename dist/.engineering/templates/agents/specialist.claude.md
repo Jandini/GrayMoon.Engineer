@@ -16,5 +16,5 @@ Gates: {{gate ids, as in profile.json}}
 Evidence: {{source paths that show the specialist is needed, as in profile.json}}
 
 Assigned skills: {{skills of the base role}}, {{additional skill}}
-Permission intent: {{permissionIntent of the base role}}. Enforce through native runtime configuration; do not expand your scope.
+Permission intent: {{permissionIntent of the base role}}. Do not expand your scope.
 Read .engineering/constitution.md and the current feature context.

@@ -491,11 +491,14 @@ string Agent(JsonNode agent, string provider)
             lines.Add("readonly: true");
     }
     lines.AddRange(["---", "", Text(agent, "instructions"), "", "Assigned skills: " + string.Join(", ", Strings(agent, "skills")),
-        .. provider == "grok" ? Strings(agent, "skills").Select(ReadSkill) : [], $"Permission intent: {intent}. {(provider == "grok" ? "Do" : "Enforce through native runtime configuration; do")} not expand your scope.",
+        .. provider == "grok" ? Strings(agent, "skills").Select(ReadSkill) : [], PermissionIntent(intent),
         .. provider == "grok" && id == "research-specialist" ? (string[])[GrokNoWeb] : [],
         "Read .engineering/constitution.md and the current feature context."]);
     return string.Join("\n", lines) + "\n";
 }
+
+// The same for every provider: a role cannot configure its own runtime, so the text does not tell it to.
+string PermissionIntent(string intent) => $"Permission intent: {intent}. Do not expand your scope.";
 
 // Grok Build loads no skill into a role, but fills in the folder of the plugin in its text.
 string ReadSkill(string skill) => $"Read {grokPlugin.Root}/skills/{skill}/SKILL.md and follow it.";
@@ -808,8 +811,8 @@ void CheckGrok(SortedDictionary<string, byte[]> output, List<string> problems)
         // The entrypoints pass no model for inherit, so the file has to say it.
         if (!header.Where(l => l.StartsWith("model:", StringComparison.Ordinal)).SequenceEqual(["model: inherit"]))
             problems.Add($"{path}: needs model: inherit and no other model line");
-        if (lines.Any(l => l.Contains("Enforce through native runtime configuration", StringComparison.Ordinal)))
-            problems.Add($"{path}: says that the harness enforces the permission intent");
+        if (!lines.Where(l => l.StartsWith("Permission intent:", StringComparison.Ordinal)).SequenceEqual([PermissionIntent(intent)]))
+            problems.Add($"{path}: needs the line {PermissionIntent(intent)} and no other permission intent");
         if (id == "research-specialist" && !lines.Contains(GrokNoWeb))
             problems.Add($"{path}: does not say that it has no web tool");
         foreach (var line in header.Where(l => Regex.IsMatch(l, "^(skills|readonly|disallowedTools|permissionMode):")))
