@@ -28,6 +28,12 @@
       "requiresHuman": false
     },
     {
+      "id": "draft-review",
+      "role": "spec-reviewer",
+      "skill": "gm-spec-review",
+      "requiresHuman": false
+    },
+    {
       "id": "approve",
       "role": "lead",
       "skill": "gm-requirements",
@@ -39,6 +45,7 @@
     "Entry point and mode are not authorization. A person approves the specification; in a Feature the client commits by its own permission (`access` in gm_workspace_status) without a request; a push there needs that permission or an approved work authorization; what neither covers, and everything in the main checkouts, needs the person's explicit request; GrayMoon decides about every merge. See docs/git-autonomy.md.",
     "Follow step skill and role; do not invent completion evidence",
     "Park blocked dependent work; keep the handoff note current; continue unrelated approved work",
-    "Commit, push, pull requests and merges go through gm_ tools only; when no gm_ tool can do it, stop and say so. Destructive cleanup is separately authorized."
+    "Commit, push, pull requests and merges go through gm_ tools only; when no gm_ tool can do it, stop and say so. Destructive cleanup is separately authorized.",
+    "draft-review runs gm-spec-review in draft mode, before the approval. This workflow has no scope-hashes. Where Node is available, the test engineer parses each diagram. This step is optional and blocks nothing. The author corrects the findings. After each correction the draft review runs again. The approve step starts only after it passed. The lead records the result in handoff.md, not as a gate entry."
   ]
 }

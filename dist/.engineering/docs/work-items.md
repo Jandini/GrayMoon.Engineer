@@ -5,8 +5,9 @@ A work item is a folder of tracked files in the Feature's workspace checkout: `d
 ## Start
 
 1. Work in a Feature, so that the records travel with the change. Roles read the installed instructions of the Feature they work in (its `.engineering`, and `.claude/skills` or `.cursor/skills`), not those of the main checkouts, which can be older.
-2. Copy `.engineering/templates/work-item/` to `docs/engineering/work-items/<slug>/`. The slug is the id; it may start with a tracker key.
+2. Copy `.engineering/templates/work-item/` to `docs/engineering/work-items/<slug>/`. The slug is the id; it may start with a tracker key. Write `spec.md` and `design.md` in ASD-STE100 with Mermaid diagrams, as gm-requirements says.
 3. Fill `work-item.json` against `.engineering/schemas/work-item.schema.json`. Only the lead writes this file; other roles report to the lead.
+4. Where Node is available, the test engineer parses each diagram. This step is optional and blocks nothing. The result goes in `evidence/mermaid-check.txt` in the item's folder, as gm-verification says. Before the approval the specification reviewer checks the draft, as gm-spec-review says. The author corrects the findings. The lead records the result in `handoff.md`, not as a gate entry. The approval comes after that review passed.
 
 ## work-item.json, record version 2
 
@@ -27,9 +28,11 @@ Pull requests, merged revisions and operation receipts are not copied into it: G
 
 ## States
 
-`lifecycle.states` in the policies lists the states that may follow each state. Read the file again before an edit and set only a state that is allowed from the current one. The workflow file orders the steps.
+`lifecycle.states` in the policies lists the states that may follow each state. Read the file again before an edit and set only a state that is allowed from the current one. The workflow file orders the steps. After a finding at verify the lead sets `implementing`, which does not lead directly back to `verifying`: the steps run again in their order from implement, and each state is set by the rule of its step.
 
-`gates-passed` is the last state: every gate of the record passed for the committed revisions. The lead writes it with the last gate entries, and it is committed before publish-and-revalidate. Whether the item is published, ready to merge, merging or delivered is read from GrayMoon and the remote. Use gm_operation and gm_workspace_status, and the pull requests when the Feature is gone. A record found on the target branch is therefore one whose workspace repository was merged; it does not say whether the other repositories were.
+`gates-passed` is the last state: every gate of the record passed for the committed revisions. The lead writes it with the last gate entries, and it is committed before publish-and-revalidate. Do not set it while a gate listed under `gates.mandatory` in the policies has no entry, or while `dispositions` is empty. Whether the item is published, ready to merge, merging or delivered is read from GrayMoon and the remote. Use gm_operation and gm_workspace_status, and the pull requests when the Feature is gone. A record found on the target branch is therefore one whose workspace repository was merged; it does not say whether the other repositories were.
+
+When another item takes the work over, or no change is needed, set `abandoned` in the step that records the decision, through `awaiting-approval` where the lifecycle requires it, and name the successor, if there is one, in `links` of work-item.json in the same edit, so that it is committed with the state.
 
 ## Scope approval
 
@@ -68,7 +71,9 @@ Git keeps the earlier state of the record. No assumption may be open at integrat
 
 ## Handoff note
 
-`handoff.md` in the same folder says where the work stands: phase, next action, the revision of each repository, evidence and ids of GrayMoon operations. The work authorization has its own lines: `authorization <id> requested at <time>` with the last state you saw, `authorization <id> approved at <time>` and `re-request <id> sent for the expiry of <id>`. Rewrite it as a whole when a step ends and before a session ends, so that no line stays that is no longer true. From `gates-passed` on write it to `.graymoon/work-items/<slug>/handoff.md` instead, so that no tracked file changes before the merge; to resume, read both, the later one first. It names the workflow and the step. For a workflow without a work item it is `.graymoon/<workflow id>/handoff.md` in the root of the Feature, never committed. Commit each finished task at once where `access` allows it (git-autonomy.md), and describe unfinished work in the note; nothing else records it.
+`handoff.md` in the same folder says where the work stands: phase, next action, the revision of each repository, evidence and ids of GrayMoon operations. The work authorization has its own lines: `authorization <id> requested at <time>` with the last state you saw, `authorization <id> approved at <time>` and `re-request <id> sent for the expiry of <id>`. Rewrite it as a whole when a step ends and before a session ends, so that no line stays that is no longer true. It names the workflow and the step. From `gates-passed` on write it to `.graymoon/work-items/<slug>/handoff.md` instead, so that no tracked file changes before the merge; to resume, read both, the later one first. When a finding leads from `gates-passed` back to `implementing`, the working note stays the untracked one in `.graymoon/work-items/<slug>/`, and the committed closing note is replaced again at the next `gates-passed`. For a workflow without a work item the note is `.graymoon/<workflow id>/handoff.md` in the root of the Feature, never committed. Commit each finished task at once where `access` allows it (git-autonomy.md), and describe unfinished work in the note; nothing else records it.
+
+**Closing note.** The commit that sets `gates-passed` replaces the committed handoff.md with a closing note, because that file is what stays after the merge. It holds the date, the name of the Feature branch (`gh pr list --head <branch> --state all` finds the pull requests, so they are not copied), the statement that delivery is read from Git and GrayMoon, and the open follow-ups. It has no next action and no earlier sections.
 
 To resume, compare the note with gm_workspace_status, hash the approved files again, read the lines about the authorization and its state before asking for one, and follow an uncertain operation with gm_operation. Never repeat an uncertain change.
 
@@ -156,6 +161,15 @@ The gate names and the ones that may be `not-applicable` (with a reason) are in 
 - in the gates listed under `independentReviewer`, `by` is not `implementedBy`;
 - all tasks are done, no assumption is open, and none with high risk has the status `resolved`;
 - spec.md, design.md, plan.md and every other working document has a disposition (promote, retain, retire, not-applicable), and delivery.md is filled in.
+
+**The record before integration.** The delivery reviewer, with gm-clean-delivery, also checks the committed record:
+
+- `status` is `gates-passed`;
+- every gate listed under `gates.mandatory` in the policies has an entry, and its `revisions` are full commit ids as the schema allows (40 hexadecimal characters for SHA-1, 64 for SHA-256);
+- work-item.json agrees with `.engineering/schemas/work-item.schema.json`, checked by reading;
+- the committed handoff.md is the closing note (Handoff note, above).
+
+A miss blocks the merge.
 
 **The record's own commits.** Writing a gate entry changes the workspace repository, so its revision always moves on. A later commit there leaves the gates valid when it changes only files in the item's folder and none listed in `scope`. The test engineer shows it to the reviewer with `git diff --name-only <revision in the gate> HEAD` and does not write the answer to a file. In every other repository the revisions must be the same.
 

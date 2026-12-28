@@ -28,6 +28,7 @@
     "Follow step skill and role; do not invent completion evidence",
     "Park blocked dependent work; keep the handoff note current; continue unrelated approved work",
     "Commit, push, pull requests and merges go through gm_ tools only; when no gm_ tool can do it, stop and say so. Destructive cleanup is separately authorized.",
-    "The record ends with gates-passed. Report published, ready to merge, merging, partly merged and delivered from gm_operation, gm_workspace_status and the pull requests, never from the record."
+    "The record ends with gates-passed. Report published, ready to merge, merging, partly merged and delivered from gm_operation, gm_workspace_status and the pull requests, never from the record.",
+    "Also read the record of each work item in every Feature that gm_workspace_status with view contexts lists. When copies differ, report each copy with its Feature or the main checkout that holds it. Change no copy."
   ]
 }

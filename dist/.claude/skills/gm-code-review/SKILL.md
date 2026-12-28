@@ -12,6 +12,8 @@ Read changed-files.txt and changes.patch in .graymoon/work-items/<slug>/ at the 
 
 Return the owned output, evidence references, limitations and next action. If scope or authority is missing, report blocked.
 
+The checklist for spec.md and design.md is in gm-spec-review, and code review does not repeat it.
+
 ## Pinned reference material (load only relevant excerpts)
 
 - .engineering/catalogue/upstream/superpowers/skills/subagent-driven-development/REFERENCE.md
