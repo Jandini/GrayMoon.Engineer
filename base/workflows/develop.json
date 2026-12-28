@@ -124,6 +124,12 @@
       "authority": "graymoon"
     },
     {
+      "id": "pull-workspace",
+      "role": "integrator",
+      "skill": "gm-graymoon-operations",
+      "requiresHuman": false
+    },
+    {
       "id": "verify-receipts",
       "role": "delivery-reviewer",
       "skill": "gm-clean-delivery",
@@ -154,6 +160,7 @@
     "Before a step starts the lead sets the state it belongs to in work-item.json: implement is implementing, reconcile is reconciling, spec-review and review are reviewing, verify is verifying. The state is committed with the next commit. See docs/work-items.md, States.",
     "After verify the lead sets gates-passed with the last gate entries, and the integrator commits the record. That commit goes out with the one push of publish-and-revalidate. ready-for-integration is a check the delivery reviewer performs and reports; it writes nothing.",
     "publish-and-revalidate is the push, the pull request and CI. When it creates a commit (a dependency version), or an update from upstream does, the affected gates run again before readiness. Do not publish merely to satisfy a step.",
+    "pull-workspace runs when integrate merged every pull request: the integrator pulls the main checkouts with gm_workspace_refresh (pull true), checks that none has incoming commits, and reports each repository that could not be pulled with its reason, as gm-graymoon-operations says under Main checkouts after the merge. After an incomplete merge it pulls nothing and says so. It never pushes and never resolves a conflict.",
     "verify-receipts and close write nothing into a repository. Their result goes to the person and, where the profile asks for it, to the tracker.",
     "Release the work authorization when an assumption is answered differently, the scope changes, or the work is done or abandoned."
   ]

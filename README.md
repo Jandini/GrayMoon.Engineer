@@ -36,14 +36,14 @@ It looks at your repositories and proposes the setup. It writes nothing before y
 **Joining a workspace that is already set up?** Only do step 1, with the version that workspace uses. It is `foundation.version` in `.engineering/profile.json`:
 
 ```bash
-claude plugin marketplace add Jandini/GrayMoon.Engineer@0.6.0 --scope project
+claude plugin marketplace add Jandini/GrayMoon.Engineer@0.6.1 --scope project
 claude plugin install gm-engineer@graymoon-engineer --scope project
 ```
 
 | Good to know | |
 |---|---|
 | Why `--scope project` | The plugin is on in this workspace only. The files of the plugin stay in your user folder; the workspace gets a few lines in `.claude/settings.json` |
-| Latest or fixed | Without `@` you get the latest release, the state of `main`. With `@0.6.0` you get that release. The [releases](#releases) are listed below |
+| Latest or fixed | Without `@` you get the latest release, the state of `main`. With `@0.6.1` you get that release. The [releases](#releases) are listed below |
 | Workspace and version | A workspace is set up for one version. When yours differs, the commands stop and say so |
 | More than one workspace | Claude Code keeps one version of the plugin per computer, so use the same one in all of them |
 | Update | There is no written procedure yet |
@@ -80,6 +80,7 @@ A workspace that already has `.engineering/manifest.json` uses the copied files 
 
 | Version | What is new |
 |---|---|
+| 0.6.1 | After a complete merge the delivery pulls the main checkouts of the workspace and names each repository that could not be pulled. The work counts as delivered only when none is behind |
 | 0.6.0 | The specification reviewer checks `spec.md` and `design.md` before you approve them. Both documents use Simplified Technical English and Mermaid diagrams |
 | 0.5.0 | First release of the plugin `gm-engineer`, for Claude Code, and for testing in Grok Build. Agents commit in Features by themselves where GrayMoon allows it |
 

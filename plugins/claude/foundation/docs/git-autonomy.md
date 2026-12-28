@@ -10,6 +10,7 @@ GrayMoon owns workspace operations and enforces who may run them. This foundatio
 | Create a Feature, change local files in it | The client's own permissions, for work a person asked for |
 | Commit and update dependencies in a Feature | The client's own permission: `access` in gm_workspace_status holds `commit_in_features` or `commit`. No request and no question. Without it, as the next row |
 | Push and open pull requests in a Feature | The client's own permission when `access` holds `push`. Otherwise an approved work authorization, when `elevatable` names it. Otherwise the person's explicit request for that action |
+| Pull the main checkouts after a complete merge (step pull-workspace) | The client's own permission to change local files. No request. It never pushes, and a conflict is reported, not resolved |
 | Commit, push and open pull requests in the main checkouts | The person's explicit request for that action, and only as far as the client's own permissions go. `commit_in_features` and a work authorization never cover them |
 | Merge, or remove a leftover Feature with gm_merge | GrayMoon decides: the run waits for a person on the Agents page, or it runs under a standing approval the person switched on in GrayMoon |
 | Force push, history rewrite, direct write to a default branch, protection bypass, credential changes, permission changes, releases, tags, destructive cleanup, tracker writes | Never part of ordinary work. Separate authority, or not at all |
