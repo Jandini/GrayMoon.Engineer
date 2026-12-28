@@ -40,6 +40,12 @@
       "authority": "graymoon"
     },
     {
+      "id": "pull-workspace",
+      "role": "integrator",
+      "skill": "gm-graymoon-operations",
+      "requiresHuman": false
+    },
+    {
       "id": "verify-receipts",
       "role": "delivery-reviewer",
       "skill": "gm-clean-delivery",
@@ -59,6 +65,7 @@
     "Park blocked dependent work; keep the handoff note current; continue unrelated approved work",
     "Commit, push, pull requests and merges go through gm_ tools only; when no gm_ tool can do it, stop and say so. Destructive cleanup is separately authorized.",
     "The gates ran against committed revisions. scope-hashes: while no revision changed except by commits of the record, the committed evidence stands and only missing notes in .graymoon/ are written again. When sync changed a revision, or a gate names another revision than the current one, repeat the affected gates of the develop workflow before clean-delivery.",
+    "pull-workspace runs when integrate merged every pull request: the integrator pulls the main checkouts with gm_workspace_refresh (pull true), checks that none has incoming commits, and reports each repository that could not be pulled with its reason, as gm-graymoon-operations says under Main checkouts after the merge. After an incomplete merge it pulls nothing and says so. It never pushes and never resolves a conflict.",
     "verify-receipts and close write nothing into a repository. Their result goes to the person and, where the profile asks for it, to the tracker."
   ]
 }

@@ -21,7 +21,7 @@ You need Grok Build, Git, a GrayMoon workspace and GrayMoon MCP in Grok Build. C
 1. Add the marketplace and install the plugin. Without `--trust` the install stops and only shows the source.
 
    ```sh
-   grok plugin marketplace add https://github.com/Jandini/GrayMoon.Engineer.git --git-ref 0.6.0
+   grok plugin marketplace add https://github.com/Jandini/GrayMoon.Engineer.git --git-ref 0.6.1
    grok plugin install gm-engineer --trust
    ```
 
@@ -33,11 +33,11 @@ You need Grok Build, Git, a GrayMoon workspace and GrayMoon MCP in Grok Build. C
    grok inspect --json
    ```
 
-   The version is 0.6.0, and `grok inspect --json` should list 46 skills and 14 roles from the plugin `gm-engineer`. The Claude Code package has the same name, version and numbers, and no output of these commands is known that names the folder the package came from. So also start `grok` and run `/gm-engineer:gm-bootstrap`: the right package answers that bootstrap is not available in Grok Build in this version, and stops. When it starts to discover the workspace instead, it is the Claude Code package: stop it, approve nothing, remove the plugin and the marketplace as described below, and begin again with a later release.
+   The version is 0.6.1, and `grok inspect --json` should list 46 skills and 14 roles from the plugin `gm-engineer`. The Claude Code package has the same name, version and numbers, and no output of these commands is known that names the folder the package came from. So also start `grok` and run `/gm-engineer:gm-bootstrap`: the right package answers that bootstrap is not available in Grok Build in this version, and stops. When it starts to discover the workspace instead, it is the Claude Code package: stop it, approve nothing, remove the plugin and the marketplace as described below, and begin again with a later release.
 
 3. Prepare the workspace by hand, because bootstrap is not available. Create a GrayMoon Feature for the test and change `.engineering/profile.json` there by hand, or write it from [the template](../../plugins/grok/foundation/templates/profile.json) as [profile.md](../../plugins/grok/foundation/docs/profile.md) describes:
 
-   - `foundation.version` is `0.6.0`. With another version, or without a profile, every workflow stops at its first check. The same file is read by the Claude Code plugin, so an older release of it stops in this Feature.
+   - `foundation.version` is `0.6.1`. With another version, or without a profile, every workflow stops at its first check. The same file is read by the Claude Code plugin, so an older release of it stops in this Feature.
    - `providers` has `grok`.
    - `models.grok` has an entry for each of the 14 roles. A workflow stops at a role without one. The template has the whole block with every role on `inherit`, the model of your session: copy it from there into an existing profile. Another model is the name that the tool `Task` of Grok Build accepts, not the id that `grok models` prints.
    - A workflow stops at its start when `agentOverrides` names a role it starts, also for another client, or when `workflowExtensions` gives it a step with a specialist role. Grok Build has neither in this version.

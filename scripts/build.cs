@@ -290,12 +290,12 @@ void Check(Dictionary<string, byte[]> source, List<string> problems)
         string[] order = id switch
         {
             "develop" or "fix" or "refactor" => ["sync-prepare", "draft-review", "approve", "authorize-operations", "implement", "reconcile", "commit", "scope-hashes", "spec-review", "review", "verify",
-                "publish-and-revalidate", "upstream-drift", "ready-for-integration", "integrate", "verify-receipts", "close"],
-            "deliver" => ["sync", "drift-review", "scope-hashes", "clean-delivery", "integrate", "verify-receipts", "close"],
+                "publish-and-revalidate", "upstream-drift", "ready-for-integration", "integrate", "pull-workspace", "verify-receipts", "close"],
+            "deliver" => ["sync", "drift-review", "scope-hashes", "clean-delivery", "integrate", "pull-workspace", "verify-receipts", "close"],
             "review" => ["scope-hashes", "spec-review", "technical-review"],
             "models" => ["availability", "propose", "approve", "apply", "verify", "human-review", "record"],
             "refresh" => ["sync-prepare", "approve", "authorize-operations", "apply", "commit", "scope-hashes", "validate",
-                "publish-and-revalidate", "ready-for-integration", "integrate", "verify-receipts"],
+                "publish-and-revalidate", "ready-for-integration", "integrate", "pull-workspace", "verify-receipts"],
             _ => [],
         };
         var positions = order.Select(s => ids.IndexOf(s)).ToList();

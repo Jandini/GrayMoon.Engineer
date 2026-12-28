@@ -429,6 +429,30 @@
     "expect": "workflow refresh: a mandatory step is missing or out of order"
   },
   {
+    "name": "deliver leaves the main checkouts behind after the merge",
+    "file": "base/workflows/deliver.json",
+    "change": "replace",
+    "old": "\"id\": \"pull-workspace\"",
+    "text": "\"id\": \"look\"",
+    "expect": "workflow deliver: a mandatory step is missing or out of order"
+  },
+  {
+    "name": "develop leaves the main checkouts behind after the merge",
+    "file": "base/workflows/develop.json",
+    "change": "replace",
+    "old": "\"id\": \"pull-workspace\"",
+    "text": "\"id\": \"look\"",
+    "expect": "workflow develop: a mandatory step is missing or out of order"
+  },
+  {
+    "name": "refresh leaves the main checkouts behind after the merge",
+    "file": "base/workflows/refresh.json",
+    "change": "replace",
+    "old": "\"id\": \"pull-workspace\"",
+    "text": "\"id\": \"look\"",
+    "expect": "workflow refresh: a mandatory step is missing or out of order"
+  },
+  {
     "name": "review runs without scope-hashes",
     "file": "base/workflows/review.json",
     "change": "replace",
@@ -539,8 +563,8 @@
     "name": "the README installs from the former address",
     "file": "README.md",
     "change": "replace",
-    "old": "claude plugin marketplace add Jandini/GrayMoon.Engineer@0.6.0",
-    "text": "claude plugin marketplace add Jandini/GrayMoon.Engineering@0.6.0",
+    "old": "claude plugin marketplace add Jandini/GrayMoon.Engineer@0.6.1",
+    "text": "claude plugin marketplace add Jandini/GrayMoon.Engineering@0.6.1",
     "expect": "README.md: names the repository GrayMoon.Engineering, but foundation.json has GrayMoon.Engineer"
   },
   {
@@ -571,25 +595,25 @@
     "name": "the README installs another version",
     "file": "README.md",
     "change": "replace",
-    "old": "marketplace add Jandini/GrayMoon.Engineer@0.6.0",
+    "old": "marketplace add Jandini/GrayMoon.Engineer@0.6.1",
     "text": "marketplace add Jandini/GrayMoon.Engineer@0.4.0",
-    "expect": "README.md: installs version 0.4.0, but foundation.json has 0.6.0"
+    "expect": "README.md: installs version 0.4.0, but foundation.json has 0.6.1"
   },
   {
     "name": "the Grok Build guide installs another version",
     "file": "docs/install/grok-build.md",
     "change": "replace",
-    "old": "--git-ref 0.6.0",
+    "old": "--git-ref 0.6.1",
     "text": "--git-ref 0.4.0",
-    "expect": "docs/install/grok-build.md: installs version 0.4.0, but foundation.json has 0.6.0"
+    "expect": "docs/install/grok-build.md: installs version 0.4.0, but foundation.json has 0.6.1"
   },
   {
     "name": "the README does not list the release",
     "file": "README.md",
     "change": "replace",
-    "old": "| 0.6.0 | The",
-    "text": "| 0.4.0 | The",
-    "expect": "README.md: the releases start with 0.4.0, but foundation.json has 0.6.0"
+    "old": "| 0.6.1 | After",
+    "text": "| 0.4.0 | After",
+    "expect": "README.md: the releases start with 0.4.0, but foundation.json has 0.6.1"
   },
   {
     "name": "the README has no releases",
@@ -597,7 +621,7 @@
     "change": "replace",
     "old": "## Releases\n",
     "text": "## History\n",
-    "expect": "README.md: the releases start with no version, but foundation.json has 0.6.0"
+    "expect": "README.md: the releases start with no version, but foundation.json has 0.6.1"
   },
   {
     "name": "the write helpers differ",
