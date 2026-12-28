@@ -289,7 +289,7 @@ void Check(Dictionary<string, byte[]> source, List<string> problems)
         // Commit before the gates, scope-hashes before anyone reviews, the merge last.
         string[] order = id switch
         {
-            "develop" or "fix" or "refactor" => ["sync-prepare", "approve", "authorize-operations", "implement", "reconcile", "commit", "scope-hashes", "spec-review", "review", "verify",
+            "develop" or "fix" or "refactor" => ["sync-prepare", "draft-review", "approve", "authorize-operations", "implement", "reconcile", "commit", "scope-hashes", "spec-review", "review", "verify",
                 "publish-and-revalidate", "upstream-drift", "ready-for-integration", "integrate", "verify-receipts", "close"],
             "deliver" => ["sync", "drift-review", "scope-hashes", "clean-delivery", "integrate", "verify-receipts", "close"],
             "review" => ["scope-hashes", "spec-review", "technical-review"],
@@ -300,7 +300,10 @@ void Check(Dictionary<string, byte[]> source, List<string> problems)
         };
         var positions = order.Select(s => ids.IndexOf(s)).ToList();
         Require(positions.All(p => p >= 0) && positions.SequenceEqual(positions.Order()), $"workflow {id}: a mandatory step is missing or out of order");
-        var firstReview = steps.FindIndex(s => Text(s, "skill") is "gm-spec-review" or "gm-code-review" or "gm-clean-delivery");
+        // The draft review reads the documents before the approval, when no approved file and no commit exists. It is no gate.
+        var approval = ids.IndexOf("approve");
+        var firstReview = steps.FindIndex(s => Text(s, "skill") is "gm-spec-review" or "gm-code-review" or "gm-clean-delivery"
+            && !(Text(s, "id") == "draft-review" && ids.IndexOf("draft-review") < approval));
         Require(firstReview < 0 || ids.IndexOf("scope-hashes") is >= 0 and var hashed && hashed < firstReview, $"workflow {id}: a review without scope-hashes before it");
     }
 

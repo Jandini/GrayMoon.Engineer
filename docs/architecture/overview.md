@@ -33,12 +33,16 @@ The Grok in this table is the model family, which only Cursor offers in this ord
 - `catalogue/`: pinned upstream provenance and non-active reference snapshots.
 - `providers/`: native projection and actual permission verification.
 - `schemas/`, `templates/`, `evaluations/`: data contracts, work documents and evaluation scenarios.
-- `scripts/`: the build that checks the sources and renders the delivered tree.
+- `scripts/`: the build that checks the sources and renders the delivered tree, and `check-records.mjs`, which reports on the work-item records of a workspace, and `check-mermaid.mjs`, which parses the Mermaid diagrams of documents.
 - `dist/`: exactly what a workspace receives, with `manifest.json` holding the Git blob hash of every file.
 - `tools/`, `tests/`: the earlier Python implementation, reference only.
 
 The work item is independent of Jira/GitHub or any ID naming convention. Each feature has independent working documents and a handoff note. Permanent knowledge is reconciled in the owning repository; no work is reported as delivered until all required integration receipts and documentation retention are verified.
 
 For work on the foundation itself, with the .NET 10 SDK or later, Git and bash (on Windows the one of Git for Windows): `dotnet run scripts/build.cs` checks everything, `dotnet run scripts/build.cs -- --write` renders `dist/` again, and `dotnet run scripts/build.cs -- --negative` proves that broken sources fail.
+
+`node scripts/check-records.mjs <workspace root>` reports on the work-item records of a workspace: differences from the schema, approved files with another hash, states that do not fit the tasks and gates, and records on `origin/main` that are parked or stale. It needs Node and Git, only reads, does not fetch, and always ends with exit code 0, so it is a report and not a gate. A workspace does not receive it. A hash that differs is a stale approval only while the item is open: an approved document may change after the delivery.
+
+`node scripts/check-mermaid.mjs <mermaid.min.js> <document.md>...` parses each Mermaid diagram of the documents and prints the result with the Git blob hash of each document. It needs Node, Git and the browser build of Mermaid, and writes no file. It ends with exit code 1 when a diagram does not parse or a code block is not closed. A workspace does not receive it. The check is optional: without a result the draft review rests on reading the text of the diagrams. The sources of the diagram rules are in [mermaid-sources.md](mermaid-sources.md).
 
 The build checks the foundation, not a workspace. It is not an agent scheduler, CI oracle or authentication system. Approval authenticity, actual permission enforcement, client discovery, real native publish and GrayMoon/CodeGraph integration must be verified using the [acceptance scenarios](../../docs/acceptance.md). Use [REFRESH.md](../../REFRESH.md) to evolve a workspace, [UPDATE.md](../../UPDATE.md) to adopt upstream changes safely, and [REPLACE.md](../../REPLACE.md) once for an installation from before the manifest. See [NOTICE.md](../../NOTICE.md) for attribution and licensing.
