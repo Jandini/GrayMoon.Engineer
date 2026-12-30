@@ -97,7 +97,7 @@ These two hold product source and must not enter the history of any repository. 
 
 From the root of the Feature (on Windows, in Git Bash), after gm_workspace_refresh. Only reading Git commands are used. Without a work item set `W=` (empty) and `N=.graymoon/<workflow id>`, for example `N=.graymoon/refresh`, and give each entry of REPOS the base revision after a colon, `Product.A=origin/main:<revision>`; SLUG, BY and SCOPE are then not used.
 
-REPOS has every writable repository of the workspace, changed or not, each with the Feature's base branch: the branch the Feature was created from and is merged into. `origin/main` is only the example. gm_workspace_status does not name that branch, and its `defaultBranch` can be another one, but it counts against it. The branch is the right one when `git rev-list --count HEAD..<branch>` gives `behindDefault` and `git rev-list --count <branch>..HEAD` gives `aheadOfDefault` (shown with `repositoryIds`).
+REPOS has every writable repository of the Feature, changed or not, each with the Feature's base branch: the branch the Feature was created from and is merged into. `origin/main` is only the example. gm_workspace_status does not name that branch, and its `defaultBranch` can be another one, but it counts against it. The branch is the right one when `git rev-list --count HEAD..<branch>` gives `behindDefault` and `git rev-list --count <branch>..HEAD` gives `aheadOfDefault` (shown with `repositoryIds`).
 
 ```sh
 SLUG=replace-me
@@ -126,7 +126,7 @@ if git check-ignore -q "$N/changes.patch" && git check-ignore -q "$N/changed-fil
 else echo "nothing written: Git does not ignore $N"; fi
 ```
 
-The last line says how many repositories were written, for example `written 6 repositories`. Without it, or with another number than the writable repositories of the workspace, the evidence is incomplete. The gate passes when every hash is the one in `scope` and no line starts with `uncommitted`. Its entry names the revisions from scope-hashes.txt. Without a work item the gate passes when no line starts with `uncommitted`; there is no entry, and the test engineer reports the result with the revisions from changed-files.txt to the lead.
+The last line says how many repositories were written, for example `written 6 repositories`. Without it, or with another number than the writable repositories of the Feature, the evidence is incomplete. The gate passes when every hash is the one in `scope` and no line starts with `uncommitted`. Its entry names the revisions from scope-hashes.txt. Without a work item the gate passes when no line starts with `uncommitted`; there is no entry, and the test engineer reports the result with the revisions from changed-files.txt to the lead.
 
 **What it proves:** the approved files had the approved content at that moment, and this is what the named revisions change. **What it does not prove:** that the person approved those files, that the change does what they say (the reviews judge that), that `by` really was someone else (names are claims), or anything about a later revision. Without a work item it proves that the content is the one proposal.md names: nothing shows that proposal.md is still what the person approved. GrayMoon does not read it.
 
