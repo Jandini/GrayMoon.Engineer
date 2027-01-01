@@ -8,7 +8,7 @@ user-invocable: false
 
 **Owns:** verification receipts. Read the approved constitution and task scope. Other skills own their distinct outputs; do not repeat their work.
 
-Establish baseline and exact source revision/dirty context. Read actual project/CI commands; run only approved test/build/publish checks, choosing relevant test layers. Capture command, working directory, exit code, counts, logs/artifacts, revision, environment and failure classification. Compare baseline failures without silently accepting them; rerun flaky tests only with reason. When a work item exists, write the scope-hashes evidence as docs/work-items.md in .engineering describes (the hashes of the approved files in the work-item folder; the changed files and the patch per repository in .graymoon/work-items/<slug>/, which must never be committed), after the commit and before the reviews, and again for every new revision: the reviewers have no shell and rely on it. For a workflow without a work item (refresh) write only the changed files and the patch, to .graymoon/<workflow id>/, with the same script, from the base revisions in proposal.md, and at the same moments; there is no scope-hashes.txt. Report a hash that differs from scope as a stale approval, and uncommitted changes as a failed gate. Read CI with gm_ci, never with raw gh. Map acceptance criteria to evidence; identify gaps. A verification agent diagnoses failing tests without editing code or loosening tests; report minimal failure, expected/actual, source location and recommended next step. For applicable native publish delegate gm-native-aot. Final delivery decision is gm-clean-delivery. Return the gate entry for the lead to record: id, status, revisions, by, implementedBy, on and evidence.
+Establish baseline and exact source revision/dirty context. Read actual project/CI commands; run only approved test/build/publish checks, choosing relevant test layers as Who runs which tests below says. Capture command, working directory, exit code, counts, logs/artifacts, revision, environment and failure classification. Compare baseline failures without silently accepting them; rerun flaky tests only with reason. When a work item exists, write the scope-hashes evidence as docs/work-items.md in .engineering describes (the hashes of the approved files in the work-item folder; the changed files and the patch per repository in .graymoon/work-items/<slug>/, which must never be committed), after the commit and before the reviews, and again for every new revision: the reviewers have no shell and rely on it. For a workflow without a work item (refresh) write only the changed files and the patch, to .graymoon/<workflow id>/, with the same script, from the base revisions in proposal.md, and at the same moments; there is no scope-hashes.txt. Report a hash that differs from scope as a stale approval, and uncommitted changes as a failed gate. Read CI with gm_ci, never with raw gh. Map acceptance criteria to evidence; identify gaps. A verification agent diagnoses failing tests without editing code or loosening tests; report minimal failure, expected/actual, source location and recommended next step. For applicable native publish delegate gm-native-aot. Final delivery decision is gm-clean-delivery. Return the gate entry for the lead to record: id, status, revisions, by, implementedBy, on and evidence.
 
 Where Node is available, parse the Mermaid diagrams of spec.md and design.md before the draft review. This step is optional and is not a gate. The decision is: the draft review rests on reading the text of the diagrams. The reviewer uses a parse result when it exists. Parse again when a document changes. When you cannot parse again, delete the old mermaid-check.txt. Run this command from the root of the Feature:
 
@@ -19,6 +19,26 @@ node GrayMoon.Engineer/scripts/check-mermaid.mjs GrayMoon/src/GrayMoon.App/wwwro
 ```
 
 Name only the documents that the work item has. Exit code 0 means that each diagram parses. Report each diagram that fails. When Node, the script or mermaid.min.js is missing, do not run the command. Tell the lead what is missing and that the diagrams have no parse result. Do not report blocked for this reason.
+
+## Who runs which tests
+
+The test rule of the repository decides what belongs to a change: a test skill, a selection tool or its instructions. Read it before the first run. An order from another agent may ask for less than that rule, never for more, except for the one run of the joined state below.
+
+| Run | Who | When |
+|---|---|---|
+| The tests of the change | The developer | While the work goes on, and once at the end of the task |
+| The joined state: the tests of all changed areas, with the slow ones whose code changed | The test engineer | Once, when the tasks that belong together are joined and the findings of their reviews are corrected |
+| The full suite | CI. Before the push the test engineer, when the repository's rule or the person asks for it | Once for each revision |
+
+- **One large run at a time on one computer**, over all agents and Features. A large run is more than the tests of one change. Parts of the same run may go side by side when the computer can carry them.
+- **Do not repeat a run** for a state that did not change. Use its receipt. Repeat it only for a named reason, for example a failure that can come from load, and then only the tests in question.
+- **Build once** for the parts of one run.
+- **A failure goes to the developer of the change**, with the test, expected and actual result. After the correction run that test and the tests of the correction. The joined state runs again only when the correction can reach further.
+- **A test that fails only under load is a finding.** Report it. Do not hide it with a repeated run.
+- Name in the receipt what did not run and who runs it: the areas left out, and the slow tests. Never write that all tests pass for a selection.
+- Report the time of the run and its slowest tests when they take most of it.
+
+These rules take no check away: a gate still needs its evidence for the current revision.
 
 Return the owned output, evidence references, limitations and next action. If scope or authority is missing, report blocked.
 
