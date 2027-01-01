@@ -22,18 +22,19 @@ Name only the documents that the work item has. Exit code 0 means that each diag
 
 ## Who runs which tests
 
-The test rule of the repository decides what belongs to a change: a test skill, a selection tool or its instructions. Read it before the first run. An order from another agent may ask for less than that rule, never for more, except for the one run of the joined state below.
+The test rule of the repository decides what belongs to a change: a test skill, a selection tool or its instructions. Read it before the first run. An order from another agent does not change that rule: it never asks for more, and what it leaves out is named in the receipt with who runs it. The one exception is the run of the joined state below.
 
 | Run | Who | When |
 |---|---|---|
 | The tests of the change | The developer | While the work goes on, and once at the end of the task |
-| The joined state: the tests of all changed areas, with the slow ones whose code changed | The test engineer | Once, when the tasks that belong together are joined and the findings of their reviews are corrected |
-| The full suite | CI. Before the push the test engineer, when the repository's rule or the person asks for it | Once for each revision |
+| The joined state: the tests of all changed areas, with the slow ones whose code changed | The test engineer | Once, as the test run of the verify step, after the reviews; not earlier as well |
+| The full suite | CI. The test engineer before the push, when CI does not run the full suite, or when the repository's rule or the person asks for it | Once for each revision |
 
 - **One large run at a time on one computer**, over all agents and Features. A large run is more than the tests of one change. Parts of the same run may go side by side when the computer can carry them.
-- **Do not repeat a run** for a state that did not change. Use its receipt. Repeat it only for a named reason, for example a failure that can come from load, and then only the tests in question.
+- **A gate uses only a receipt of the test engineer** for the committed revision. A run of a developer is not gate evidence.
+- **Do not repeat a run** for a revision that did not change. Use its receipt. Repeat it only for a named reason, for example a failure that can come from load, and then only the tests in question.
 - **Build once** for the parts of one run.
-- **A failure goes to the developer of the change**, with the test, expected and actual result. After the correction run that test and the tests of the correction. The joined state runs again only when the correction can reach further.
+- **A failure goes to the developer of the change**, with the test, expected and actual result. The correction is a new commit. The test engineer then runs that test and the tests that the repository's rule selects for the correction, and the whole joined state again when the correction can reach further. The test engineer decides this, not the lead or the developer. The receipt names both revisions, the files changed between them, the tests run for them and the reason.
 - **A test that fails only under load is a finding.** Report it. Do not hide it with a repeated run.
 - Name in the receipt what did not run and who runs it: the areas left out, and the slow tests. Never write that all tests pass for a selection.
 - Report the time of the run and its slowest tests when they take most of it.
