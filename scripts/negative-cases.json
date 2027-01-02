@@ -563,8 +563,8 @@
     "name": "the README installs from the former address",
     "file": "README.md",
     "change": "replace",
-    "old": "claude plugin marketplace add Jandini/GrayMoon.Engineer@0.6.2",
-    "text": "claude plugin marketplace add Jandini/GrayMoon.Engineering@0.6.2",
+    "old": "claude plugin marketplace add Jandini/GrayMoon.Engineer@0.6.3",
+    "text": "claude plugin marketplace add Jandini/GrayMoon.Engineering@0.6.3",
     "expect": "README.md: names the repository GrayMoon.Engineering, but foundation.json has GrayMoon.Engineer"
   },
   {
@@ -595,25 +595,25 @@
     "name": "the README installs another version",
     "file": "README.md",
     "change": "replace",
-    "old": "marketplace add Jandini/GrayMoon.Engineer@0.6.2",
+    "old": "marketplace add Jandini/GrayMoon.Engineer@0.6.3",
     "text": "marketplace add Jandini/GrayMoon.Engineer@0.4.0",
-    "expect": "README.md: installs version 0.4.0, but foundation.json has 0.6.2"
+    "expect": "README.md: installs version 0.4.0, but foundation.json has 0.6.3"
   },
   {
     "name": "the Grok Build guide installs another version",
     "file": "docs/install/grok-build.md",
     "change": "replace",
-    "old": "--git-ref 0.6.2",
+    "old": "--git-ref 0.6.3",
     "text": "--git-ref 0.4.0",
-    "expect": "docs/install/grok-build.md: installs version 0.4.0, but foundation.json has 0.6.2"
+    "expect": "docs/install/grok-build.md: installs version 0.4.0, but foundation.json has 0.6.3"
   },
   {
     "name": "the README does not list the release",
     "file": "README.md",
     "change": "replace",
-    "old": "| 0.6.2 | Follows",
+    "old": "| 0.6.3 | Says who",
     "text": "| 0.4.0 | Follows",
-    "expect": "README.md: the releases start with 0.4.0, but foundation.json has 0.6.2"
+    "expect": "README.md: the releases start with 0.4.0, but foundation.json has 0.6.3"
   },
   {
     "name": "the README has no releases",
@@ -621,7 +621,7 @@
     "change": "replace",
     "old": "## Releases\n",
     "text": "## History\n",
-    "expect": "README.md: the releases start with no version, but foundation.json has 0.6.2"
+    "expect": "README.md: the releases start with no version, but foundation.json has 0.6.3"
   },
   {
     "name": "the write helpers differ",
