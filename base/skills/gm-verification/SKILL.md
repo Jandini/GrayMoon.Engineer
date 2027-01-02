@@ -27,14 +27,15 @@ The test rule of the repository decides what belongs to a change: a test skill, 
 | Run | Who | When |
 |---|---|---|
 | The tests of the change | The developer | While the work goes on, and once at the end of the task |
-| The joined state: the tests of all changed areas, with the slow ones whose code changed | The test engineer | Once, as the test run of the verify step, after the reviews; not earlier as well |
+| The joined state: the tests the repository's rule selects for all changes together, with the slow ones whose code changed | The test engineer | Once, as the test run of the verify step, after the reviews; not earlier as well |
 | The full suite | CI. The test engineer before the push, when CI does not run the full suite, or when the repository's rule or the person asks for it | Once for each revision |
 
-- **One large run at a time on one computer**, over all agents and Features. A large run is more than the tests of one change. Parts of the same run may go side by side when the computer can carry them.
+- **One large run at a time on one computer**, over all agents and Features. A large run is a run over several changes, or a whole suite. What the repository's rule selects for one change, its consumers included, is the tests of that change. Parts of the same run may go side by side when the computer can carry them.
 - **A gate uses only a receipt of the test engineer** for the committed revision. A run of a developer is not gate evidence.
 - **Do not repeat a run** for a revision that did not change. Use its receipt. Repeat it only for a named reason, for example a failure that can come from load, and then only the tests in question.
 - **Build once** for the parts of one run.
-- **A failure goes to the developer of the change**, with the test, expected and actual result. The correction is a new commit. The test engineer then runs that test and the tests that the repository's rule selects for the correction, and the whole joined state again when the correction can reach further. The test engineer decides this, not the lead or the developer. The receipt names both revisions, the files changed between them, the tests run for them and the reason.
+- **A failure goes to the developer of the change**, with the test, expected and actual result. The correction is a new commit. The test engineer then runs that test and the tests that the repository's rule selects for the correction, and the whole joined state again when the correction can reach further. The test engineer decides this, not the lead or the developer. The receipt names both revisions, the files changed between them, the tests run for them and the reason. For any other commit after the run (a record, a dependency version) the same holds: the tests the rule selects for its files, which may be none, and the receipt says so.
+- **A whole suite that a developer returned** waits for the verify step, unless the task cannot be judged without it: then run it at once and name it in the verify receipt.
 - **A test that fails only under load is a finding.** Report it. Do not hide it with a repeated run.
 - Name in the receipt what did not run and who runs it: the areas left out, and the slow tests. Never write that all tests pass for a selection.
 - Report the time of the run and its slowest tests when they take most of it.
